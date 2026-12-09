@@ -192,19 +192,27 @@
     animation: zz-flow var(--zz-duration-ambient-flow) linear infinite;
   }
 
+  /* Spinning conic gradient (logo dot, docs nav indicator, Card glow ring).
+     Built here from the liquid tokens instead of var(--zz-gradient-conic): that token is resolved on :root,
+     where --zz-angle is fixed at 0deg, so it would never turn. The colors are the same as the token's. */
+  .zz-conic, .zz-glow-ring::before, .zz-glow-ring::after {
+    background-image: conic-gradient(from var(--zz-angle, 0deg),
+      var(--zz-liquid-ion), var(--zz-liquid-acid), var(--zz-liquid-ember), var(--zz-liquid-magma), var(--zz-liquid-volt), var(--zz-liquid-ion));
+    animation: zz-spin var(--zz-duration-ambient-spin) linear infinite;
+  }
+
   /* Rotating conic glow ring (Card glow) */
   .zz-glow-ring { position: relative; }
   .zz-glow-ring::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--zz-border-width-glow);
-    background: var(--zz-gradient-conic);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: zz-spin var(--zz-duration-ambient-spin) linear infinite; pointer-events: none;
+    pointer-events: none;
   }
   .zz-glow-ring::after {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-    background: var(--zz-gradient-conic); filter: blur(24px); opacity: calc(0.4 * var(--zz-glow-on, 1));
-    animation: zz-spin var(--zz-duration-ambient-spin) linear infinite; pointer-events: none;
+    filter: blur(24px); opacity: calc(0.4 * var(--zz-glow-on, 1));
+    pointer-events: none;
   }
 
   /* Page layout: centered container with responsive side gutters, and the page grid */

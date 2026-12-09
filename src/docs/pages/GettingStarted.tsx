@@ -24,7 +24,7 @@ export function Introduction() {
           { icon: <Droplets />, t: "Liquid when you want it", d: "Calm primary by default. Flowing gradients, glass and glow are tokens you turn on, not one-off effects." },
           { icon: <Palette />, t: "Light + dark", d: "Every color token has a light and a dark value, checked for WCAG AA." },
           { icon: <SwatchBook />, t: "Theme in one line", d: "Switch radius (pill, soft, sharp) and glow (off, soft, max) for the whole system." },
-          { icon: <Bot />, t: "AI-ready", d: "Copy a prompt from any page to hand the component to your coding assistant." },
+          { icon: <Bot />, t: "AI-ready", d: "Copy a prompt from every component page to hand the component to your coding assistant." },
         ].map((f) => (
           <Card key={f.t} variant="glass">
             <span className="flex size-11 items-center justify-center rounded-control bg-surface-neutral text-fg [&_svg]:size-5">{f.icon}</span>

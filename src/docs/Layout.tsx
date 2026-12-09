@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { Badge, Button } from "../components/ui";
 import { cn } from "../lib/cn";
@@ -45,9 +45,47 @@ export function SettingsBar({ s, set, className }: { s: Settings; set: (p: Parti
   );
 }
 
+/**
+ * Liquid marker next to the current page. When the page changes it flows to the new item:
+ * the leading edge moves first and the trailing edge catches up, so it stretches like a drop.
+ */
+function useNavIndicator(route: string) {
+  const navRef = useRef<HTMLElement>(null);
+  const prev = useRef<{ top: number; bottom: number } | null>(null);
+  const [style, setStyle] = useState<CSSProperties>({ opacity: 0 });
+
+  useLayoutEffect(() => {
+    const place = (animate: boolean) => {
+      const nav = navRef.current;
+      const link = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!nav || !link) { setStyle({ opacity: 0 }); prev.current = null; return; }
+      const inset = 8; // the marker is shorter than the item
+      const top = link.offsetTop + inset;
+      const bottom = nav.offsetHeight - (link.offsetTop + link.offsetHeight) + inset;
+      const p = prev.current;
+      const down = !!p && top > p.top;
+      const lead = "var(--zz-duration-base) var(--zz-easing-liquid)";
+      const trail = "var(--zz-duration-slow) var(--zz-easing-liquid) 80ms";
+      setStyle({
+        top, bottom, opacity: 1,
+        transition: animate && p ? (down ? `bottom ${lead}, top ${trail}` : `top ${lead}, bottom ${trail}`) : "none",
+      });
+      prev.current = { top, bottom };
+    };
+    place(true);
+    const onResize = () => place(false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [route]);
+
+  return { navRef, style };
+}
+
 function Sidebar({ route, onNavigate }: { route: string; onNavigate?: () => void }) {
+  const { navRef, style } = useNavIndicator(route);
   return (
-    <nav aria-label="Documentation" className="flex flex-col gap-6">
+    <nav ref={navRef} aria-label="Documentation" className="relative flex flex-col gap-6">
+      <span aria-hidden className="zz-conic pointer-events-none absolute left-0 w-[3px] rounded-full shadow-glow-2" style={style} />
       {nav.map((g) => (
         <div key={g.title} className="flex flex-col gap-1">
           <p className="m-0 mb-1 px-3 font-mono text-xs uppercase tracking-[0.06em] text-fg-subtle">{g.title}</p>
@@ -64,12 +102,11 @@ function Sidebar({ route, onNavigate }: { route: string; onNavigate?: () => void
                 onClick={onNavigate}
                 aria-current={route === i.id ? "page" : undefined}
                 className={cn(
-                  "flex h-9 items-center justify-between rounded-control px-3 text-sm font-medium no-underline transition-colors",
-                  route === i.id ? "bg-surface-neutral-selected text-fg-inverse" : "text-fg-subtle hover:bg-surface-neutral-hover hover:text-fg",
+                  "flex h-9 items-center justify-between rounded-control px-3 text-sm no-underline transition-colors",
+                  route === i.id ? "font-semibold text-fg" : "font-medium text-fg-subtle hover:bg-surface-neutral-hover hover:text-fg",
                 )}
               >
                 {i.title}
-                {i.isNew && route !== i.id && <Badge size="sm" variant="liquid" mono>New</Badge>}
               </a>
             ),
           )}
@@ -96,9 +133,18 @@ export function Layout({ route, s, set, children }: { route: string; s: Settings
           <Button variant="ghost" size="md" iconOnly className="lg:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
             <Menu />
           </Button>
-          <a href="#/introduction" className="flex items-center gap-2 text-xl font-bold tracking-[-0.04em] text-fg no-underline">
-            <span aria-hidden className="size-6 rounded-full bg-[image:var(--zz-gradient-conic)] [animation:zz-spin_var(--zz-duration-ambient-spin)_linear_infinite]" />
-            zumzum
+          <a href="#/introduction" className="group flex items-center gap-2 rounded-control text-xl font-bold tracking-[-0.04em] text-fg no-underline">
+            <span aria-hidden className="zz-conic size-6 rounded-full" />
+            {/* On hover or keyboard focus the wordmark fills with the flowing liquid gradient. */}
+            <span className="relative">
+              zumzum
+              <span
+                aria-hidden
+                className="zz-liquid-text absolute inset-0 opacity-0 transition-opacity duration-[var(--zz-duration-slow)] ease-liquid group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                zumzum
+              </span>
+            </span>
             <Badge size="sm" mono className="ml-1 hidden sm:inline-flex">v0.1</Badge>
           </a>
           <nav aria-label="Main" className="ml-6 hidden items-center gap-1 md:flex">
