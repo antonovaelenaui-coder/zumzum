@@ -103,6 +103,15 @@
   --shadow-glow-3: var(--zz-elevation-3);
   --shadow-glow-action: var(--zz-elevation-action);
 
+  /* Layout: max-w-narrow | max-w-default | max-w-wide, p-gutter, gap-grid, py-section, gap-stack */
+  --container-narrow: var(--zz-container-narrow);
+  --container-default: var(--zz-container-default);
+  --container-wide: var(--zz-container-wide);
+  --spacing-gutter: var(--zz-layout-gutter);
+  --spacing-grid: var(--zz-layout-grid-gap);
+  --spacing-section: var(--zz-layout-section-gap);
+  --spacing-stack: var(--zz-layout-stack-gap);
+
   --ease-liquid: var(--zz-easing-liquid);
   --ease-squish: var(--zz-easing-squish);
 }
@@ -198,6 +207,27 @@
     animation: zz-spin var(--zz-duration-ambient-spin) linear infinite; pointer-events: none;
   }
 
+  /* Page layout: centered container with responsive side gutters, and the page grid */
+  .zz-container {
+    box-sizing: border-box; width: 100%; margin-inline: auto;
+    max-width: var(--zz-container-default); padding-inline: var(--zz-layout-gutter);
+  }
+  .zz-container-narrow { max-width: var(--zz-container-narrow); }
+  .zz-container-wide { max-width: var(--zz-container-wide); }
+  .zz-grid {
+    display: grid; gap: var(--zz-layout-grid-gap);
+    grid-template-columns: repeat(var(--zz-layout-grid-columns), minmax(0, 1fr));
+  }
+
+  /* Modal surfaces (Dialog, Drawer) on the native <dialog> top layer */
+  .zz-modal { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; background: transparent; color: inherit; overflow: visible; }
+  .zz-modal::backdrop {
+    background: var(--zz-surface-overlay);
+    backdrop-filter: blur(var(--zz-blur-sm)); -webkit-backdrop-filter: blur(var(--zz-blur-sm));
+    animation: zz-fade-in var(--zz-duration-base) var(--zz-easing-liquid);
+  }
+  .zz-modal[open] > * { animation: var(--zz-modal-enter, zz-pop-in) var(--zz-duration-slow) var(--zz-easing-liquid); }
+
   /* Glass surface */
   .zz-glass {
     background: var(--zz-surface-glass);
@@ -209,6 +239,15 @@
 
 @keyframes zz-flow { to { background-position: 300% 0; } }
 @keyframes zz-spin { to { --zz-angle: 360deg; } }
+/* Unlayered on purpose: layout utilities (flex, grid) on a closed <dialog> must not show it. */
+dialog.zz-modal:not([open]) { display: none; }
+
+@keyframes zz-fade-in { from { opacity: 0; } }
+@keyframes zz-pop-in { from { opacity: 0; translate: 0 12px; scale: 0.98; } }
+@keyframes zz-slide-in-left { from { translate: -100% 0; } }
+@keyframes zz-slide-in-right { from { translate: 100% 0; } }
+@keyframes zz-slide-in-bottom { from { translate: 0 100%; } }
+@keyframes zz-toast-in { from { opacity: 0; translate: 0 16px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

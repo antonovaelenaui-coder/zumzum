@@ -79,6 +79,16 @@ for (const { path, token } of walk(src.mapped, "mapped", [])) {
 }
 for (const { path, token } of walk(src.responsive, "responsive", [])) {
   const key = path.split(".").pop();
+  if (token.$type !== "typography") {
+    // Layout tokens: one value per mode, e.g. --zz-layout-gutter.
+    const name = `--${PREFIX}-${path.split(".").slice(1).join("-")}`;
+    mobile.push(`  ${name}: ${cssValue(token.$value.mobile)};`);
+    desktop.push(`  ${name}: ${cssValue(token.$value.desktop)};`);
+    data.responsive.push({ path, key, name, type: token.$type, description: token.$description,
+      desktop: { ref: token.$value.desktop, value: resolve(token.$value.desktop).value },
+      mobile: { ref: token.$value.mobile, value: resolve(token.$value.mobile).value } });
+    continue;
+  }
   const v = token.$value;
   const n = (s) => `--${PREFIX}-type-${key}-${s}`;
   for (const [prop, val] of [["family", v["font-family"]], ["weight", v["font-weight"]], ["width", v["font-width"]], ["tracking", v["letter-spacing"]]])
@@ -129,7 +139,7 @@ ${light.join("\n")}
   color-scheme: light;
 }
 
-/* Responsive: desktop type from md breakpoint */
+/* Responsive: desktop type and layout from md breakpoint */
 @media (min-width: 768px) {
   :root {
 ${desktop.map((l) => "  " + l).join("\n")}

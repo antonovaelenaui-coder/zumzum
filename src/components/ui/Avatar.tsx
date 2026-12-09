@@ -3,6 +3,7 @@ import { User } from "lucide-react";
 import { cn } from "../../lib/cn";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type AvatarTone = "neutral" | "primary" | "liquid";
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   size?: AvatarSize;
@@ -14,6 +15,8 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   initials?: string;
   /** Icon shown when there is no image and no initials. Default: user icon. */
   icon?: ReactNode;
+  /** Initials fill: calm `neutral` (default), `primary`, or the `liquid` gradient as an accent. */
+  tone?: AvatarTone;
   /** Small online dot at the bottom right. */
   status?: boolean;
 }
@@ -27,7 +30,13 @@ const sizes: Record<AvatarSize, string> = {
 };
 const statusSizes: Record<AvatarSize, string> = { xs: "size-1.5", sm: "size-2", md: "size-2.5", lg: "size-3.5", xl: "size-[18px]" };
 
-export function Avatar({ size = "md", src, alt, initials, icon, status, className, ...rest }: AvatarProps) {
+const initialsTone: Record<AvatarTone, string> = {
+  neutral: "bg-surface-neutral-pressed text-fg",
+  primary: "bg-surface-primary text-fg-on-primary",
+  liquid: "bg-[image:var(--zz-gradient-aurora)] text-fg-on-color",
+};
+
+export function Avatar({ size = "md", src, alt, initials, icon, tone = "neutral", status, className, ...rest }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const showImage = src && !failed;
   const type = showImage ? "image" : initials ? "initials" : "icon";
@@ -43,8 +52,8 @@ export function Avatar({ size = "md", src, alt, initials, icon, status, classNam
       <span
         className={cn(
           "flex size-full items-center justify-center overflow-hidden rounded-full font-semibold leading-none",
-          type === "initials" && "bg-[image:var(--zz-gradient-aurora)] text-fg-on-color",
-          type === "image" && "bg-[image:var(--zz-gradient-zumzum)]",
+          type === "initials" && initialsTone[tone],
+          type === "image" && "bg-surface-neutral",
           type === "icon" && "bg-surface-neutral-hover text-fg-subtle",
         )}
       >

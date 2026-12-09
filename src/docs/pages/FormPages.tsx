@@ -39,7 +39,7 @@ export function CheckboxPage() {
       title="Checkbox"
       description="Pick any number of options. The box fills with liquid and the check pops in with a squish."
       importLine={`import { Checkbox } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <Checkbox> from "@/components/ui" for options that are saved with a form. Props: checked / defaultChecked, onCheckedChange, indeterminate, size "sm" | "md" | "lg", tone "liquid" | "primary", label, description, error (true or a message), disabled. Use Switch for settings that apply instantly.`}
+      prompt={`Use the ZumZum UI <Checkbox> from "@/components/ui" for options that are saved with a form. Props: checked / defaultChecked, onCheckedChange, indeterminate, size "sm" | "md" | "lg", tone "primary" | "liquid" (default "primary"; liquid is an accent, use it sparingly), label, description, error (true or a message), disabled. Use Switch for settings that apply instantly.`}
       sections={[
         {
           id: "basic", title: "Basic",
@@ -53,11 +53,11 @@ export function CheckboxPage() {
         {
           id: "sizes-tones", title: "Sizes and tones",
           content: (
-            <Example code={`<Checkbox size="sm" defaultChecked label="Small" />\n<Checkbox size="md" defaultChecked label="Medium" />\n<Checkbox size="lg" defaultChecked label="Large" />\n<Checkbox tone="primary" defaultChecked label="Primary" />`}>
+            <Example code={`<Checkbox size="sm" defaultChecked label="Small" />\n<Checkbox size="md" defaultChecked label="Medium" />\n<Checkbox size="lg" defaultChecked label="Large" />\n<Checkbox tone="liquid" defaultChecked label="Liquid" />`}>
               <Checkbox size="sm" defaultChecked label="Small" />
               <Checkbox size="md" defaultChecked label="Medium" />
               <Checkbox size="lg" defaultChecked label="Large" />
-              <Checkbox tone="primary" defaultChecked label="Primary" />
+              <Checkbox tone="liquid" defaultChecked label="Liquid" />
             </Example>
           ),
         },
@@ -96,7 +96,7 @@ export function CheckboxPage() {
               { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called on toggle. onChange also works." },
               { name: "indeterminate", type: "boolean", default: "false", description: "Mixed state with a dash." },
               { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Box 16 / 20 / 24px. The row is always at least 44px tall." },
-              { name: "tone", type: '"liquid" | "primary"', default: '"liquid"', description: "Gradient or flat fill when checked." },
+              { name: "tone", type: '"primary" | "liquid"', default: '"primary"', description: "Flat fill when checked, or the liquid gradient as an accent." },
               { name: "label / description", type: "ReactNode", description: "Text next to the box; description is linked with aria-describedby." },
               { name: "error", type: "ReactNode | true", description: "Red border; a message also appears with an icon." },
               { name: "...props", type: "InputHTMLAttributes", description: "name, value, required, etc. go to the native input." },
@@ -140,7 +140,7 @@ export function RadioPage() {
       title="Radio"
       description="Pick exactly one option from a short list. Wrap Radios in a RadioGroup and it handles names, state and arrow keys."
       importLine={`import { RadioGroup, Radio } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <RadioGroup> with <Radio value label description /> children from "@/components/ui". RadioGroup props: value + onValueChange or defaultValue, label, hint, error, orientation "vertical" | "horizontal", size "sm" | "md" | "lg", tone "liquid" | "primary", disabled. Use Select instead when there are more than 5 options.`}
+      prompt={`Use the ZumZum UI <RadioGroup> with <Radio value label description /> children from "@/components/ui". RadioGroup props: value + onValueChange or defaultValue, label, hint, error, orientation "vertical" | "horizontal", size "sm" | "md" | "lg", tone "primary" | "liquid" (default "primary"), disabled. Use Select instead when there are more than 5 options.`}
       sections={[
         {
           id: "basic", title: "Basic",
@@ -157,9 +157,9 @@ export function RadioPage() {
         {
           id: "sizes-tones", title: "Sizes, tones, horizontal",
           content: (
-            <Example center={false} className="flex flex-col items-center gap-4" code={`<RadioGroup orientation="horizontal" size="sm" defaultValue="a">…</RadioGroup>\n<RadioGroup orientation="horizontal" size="lg" tone="primary" defaultValue="a">…</RadioGroup>`}>
+            <Example center={false} className="flex flex-col items-center gap-4" code={`<RadioGroup orientation="horizontal" size="sm" defaultValue="a">…</RadioGroup>\n<RadioGroup orientation="horizontal" size="lg" tone="liquid" defaultValue="a">…</RadioGroup>`}>
               {(["sm", "md", "lg"] as const).map((s, i) => (
-                <RadioGroup key={s} aria-label={`Size ${s}`} orientation="horizontal" size={s} tone={i === 2 ? "primary" : "liquid"} defaultValue="a">
+                <RadioGroup key={s} aria-label={`Size ${s}`} orientation="horizontal" size={s} tone={i === 2 ? "liquid" : "primary"} defaultValue="a">
                   <Radio value="a" label={`Size ${s}`} />
                   <Radio value="b" label="Other" />
                 </RadioGroup>

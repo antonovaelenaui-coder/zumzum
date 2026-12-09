@@ -7,7 +7,7 @@ export type ChoiceTone = "liquid" | "primary";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   size?: ChoiceSize;
-  /** `liquid` gradient fill when checked (default) or flat `primary`. */
+  /** Flat `primary` fill when checked (default) or the `liquid` gradient as an accent. */
   tone?: ChoiceTone;
   label?: ReactNode;
   description?: ReactNode;
@@ -39,7 +39,7 @@ export const choiceOn: Record<ChoiceTone, string> = {
 };
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { size = "md", tone = "liquid", label, description, indeterminate = false, error, onCheckedChange, onChange, disabled, id, className, ...rest },
+  { size = "md", tone = "primary", label, description, indeterminate = false, error, onCheckedChange, onChange, disabled, id, className, ...rest },
   ref,
 ) {
   const inner = useRef<HTMLInputElement>(null);

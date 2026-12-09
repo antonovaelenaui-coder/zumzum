@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../lib/cn";
-import { useFloating } from "./floating";
+import { portalRoot, useFloating } from "./floating";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
@@ -95,7 +95,7 @@ export function Tooltip({ content, title, placement = "top", arrow = true, delay
           <span>{content}</span>
         </span>
         {arrow && <span aria-hidden className={cn("shrink-0 bg-surface-neutral-selected", arrowShape[side])} />}
-      </span>, document.body)}
+      </span>, portalRoot(anchorRef.current))}
     </span>
   );
 }

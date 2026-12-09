@@ -3,8 +3,9 @@ import { cn } from "../../lib/cn";
 
 export type TabsVariant = "segmented" | "underline";
 export type TabsSize = "sm" | "md" | "lg";
+export type TabsTone = "primary" | "liquid";
 
-interface TabsCtx { value: string; setValue: (v: string) => void; variant: TabsVariant; size: TabsSize; baseId: string }
+interface TabsCtx { value: string; setValue: (v: string) => void; variant: TabsVariant; size: TabsSize; tone: TabsTone; baseId: string }
 const Ctx = createContext<TabsCtx | null>(null);
 function useTabs() {
   const c = useContext(Ctx);
@@ -13,21 +14,23 @@ function useTabs() {
 }
 
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
-  /** Segmented: pill track with a raised selected tab. Underline: gradient line under the selected tab. */
+  /** Segmented: pill track with a raised selected tab. Underline: a line under the selected tab. */
   variant?: TabsVariant;
+  /** Underline indicator: flat `primary` (default) or the `liquid` gradient. Segmented looks the same in both. */
+  tone?: TabsTone;
   size?: TabsSize;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
 }
 
-export function Tabs({ variant = "segmented", size = "md", value, defaultValue = "", onValueChange, className, children, ...rest }: TabsProps) {
+export function Tabs({ variant = "segmented", size = "md", tone = "primary", value, defaultValue = "", onValueChange, className, children, ...rest }: TabsProps) {
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
   const baseId = useId();
   const setValue = (v: string) => { if (value === undefined) setInner(v); onValueChange?.(v); };
   return (
-    <Ctx.Provider value={{ value: current, setValue, variant, size, baseId }}>
+    <Ctx.Provider value={{ value: current, setValue, variant, size, tone, baseId }}>
       <div className={cn("flex flex-col gap-4", className)} {...rest}>{children}</div>
     </Ctx.Provider>
   );
@@ -112,7 +115,9 @@ export function TabsTrigger({ value, icon, disabled, className, children, ...res
           aria-hidden
           className={cn(
             "absolute inset-x-0 bottom-0 h-0.5 rounded-full transition-colors",
-            selected ? "bg-[image:var(--zz-gradient-aurora)]" : "group-enabled:group-hover:bg-line-strong",
+            selected
+              ? t.tone === "liquid" ? "bg-[image:var(--zz-gradient-aurora)]" : "bg-surface-primary"
+              : "group-enabled:group-hover:bg-line-strong",
           )}
         />
       )}

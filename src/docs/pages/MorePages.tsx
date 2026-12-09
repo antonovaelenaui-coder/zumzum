@@ -188,7 +188,7 @@ export function SwitchPage() {
       title="Switch"
       description="An instant on/off setting. The track fills with liquid, and the thumb squishes when pressed."
       importLine={`import { Switch } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <Switch> from "@/components/ui" for settings that apply immediately. Props: checked + onCheckedChange (controlled) or defaultChecked, size "sm" | "md" | "lg", tone "liquid" | "primary", label, description, disabled. Use a checkbox instead when the change needs a Save button.`}
+      prompt={`Use the ZumZum UI <Switch> from "@/components/ui" for settings that apply immediately. Props: checked + onCheckedChange (controlled) or defaultChecked, size "sm" | "md" | "lg", tone "primary" | "liquid" (default "primary"; liquid is an accent, use it sparingly), label, description, disabled. Use a checkbox instead when the change needs a Save button.`}
       sections={[
         {
           id: "basic", title: "Basic",
@@ -202,11 +202,11 @@ export function SwitchPage() {
         {
           id: "sizes-tones", title: "Sizes and tones",
           content: (
-            <Example code={`<Switch size="sm" defaultChecked aria-label="Small" />\n<Switch size="md" defaultChecked aria-label="Medium" />\n<Switch size="lg" defaultChecked aria-label="Large" />\n<Switch tone="primary" defaultChecked label="Primary" />`}>
+            <Example code={`<Switch size="sm" defaultChecked aria-label="Small" />\n<Switch size="md" defaultChecked aria-label="Medium" />\n<Switch size="lg" defaultChecked aria-label="Large" />\n<Switch tone="liquid" defaultChecked label="Liquid" />`}>
               <Switch size="sm" defaultChecked aria-label="Small" />
               <Switch size="md" defaultChecked aria-label="Medium" />
               <Switch size="lg" defaultChecked aria-label="Large" />
-              <Switch tone="primary" defaultChecked label="Primary tone" />
+              <Switch tone="liquid" defaultChecked label="Liquid tone" />
             </Example>
           ),
         },
@@ -248,7 +248,7 @@ export function SwitchPage() {
               { name: "defaultChecked", type: "boolean", default: "false", description: "Initial state when uncontrolled." },
               { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Called on toggle." },
               { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Track 40 / 56 / 72px wide." },
-              { name: "tone", type: '"liquid" | "primary"', default: '"liquid"', description: "Gradient or flat fill when on." },
+              { name: "tone", type: '"primary" | "liquid"', default: '"primary"', description: "Flat fill when on, or the liquid gradient as an accent." },
               { name: "label / description", type: "ReactNode", description: "Text next to the switch; description is linked with aria-describedby." },
             ]} />
           ),

@@ -4,9 +4,9 @@ _zoom zoom, meta meta._
 
 A liquid, glowing design system for React and Tailwind CSS: hot "liquid" colors that flow into each other, glass surfaces, glow instead of shadows, squishy pill buttons.
 
-Built for AI products, Gen-Z fintech, social and creator apps, music and events, and drops.
+A general-purpose system for responsive web: sites, apps and dashboards. Calm **primary** is the default everywhere; **liquid** (gradients, glass, glow) is the accent you add to one or two things per screen. Radius and glow are theme switches, so the same components go from quiet to loud.
 
-Status: **v0.1**. Docs site with eight components: Button, Input, Card, Badge, Switch, Checkbox, Radio, Select.
+Status: **v0.1**. Docs site with 25 components: Button, Badge, Card, Avatar, Separator, Skeleton, Input, Switch, Checkbox, Radio, Textarea, Select, Tabs, Link, Navbar, Sidebar, Dialog, Drawer, Dropdown menu, Tooltip, Alert, Toast, List item, Stat, Table. Plus layout tokens (container, gutter, grid, section spacing).
 
 ## Run
 
@@ -22,7 +22,7 @@ Preview settings can be set in the URL: `?theme=light|dark&radius=pill|soft|shar
 
 ```
 src/
-  components/ui/   Button, Input, Card, Badge, Switch, Checkbox, Radio, Select (copy-paste components)
+  components/ui/   copy-paste components (one file each) + floating.ts, modal.ts helpers
   lib/cn.ts        class name helper
   styles.css       Tailwind v4 + tokens bridge, radius/glow theme options, liquid effects
   docs/            docs site: layout, navigation, page blocks, pages
@@ -44,7 +44,7 @@ Layers follow the `token-validation-color` rules:
 - **brand**: raw values (9 color scales: six liquids 50–900, neutrals `gray` (main), `ink` (cool) and `pearl` (warm) 25–975, white/black, glass alphas, gradients, fonts, spacing, radius, blur, sizes, motion, z-index, breakpoints)
 - **alias**: meaning (primary, secondary, tertiary, information, success, warning, error, neutral (gray, used by mapped), neutral-light (pearl), neutral-dark (ink), foundations, glass, liquid), one mode
 - **mapped**: what components use (surface, text, icon, border, typography, gradient, elevation, effect), light + dark. Status colors (error, success, warning, information) have `subtle` and `bold` fills, each with `hover` and `pressed`, plus a `subtle` border
-- **responsive**: type levels (hero, h1–h6, paragraph-lg/md/sm, caption, label), mobile + desktop
+- **responsive**: type levels (hero, h1–h6, paragraph-lg/md/sm, caption, label) and layout (gutter, grid columns and gap, section and stack gaps), mobile + desktop. Container widths (narrow 720, default 1200, wide 1440) are brand tokens
 - **No component tokens.** Components use brand (spacing, font size, icon size, radius) and mapped (colors) directly. Component sizes are variants with fixed heights (Button: 36 / 44 / 56 / 64), not tokens.
 
 Components use Tailwind utilities that point at mapped tokens (`bg-surface-primary`, `text-fg-subtle`, `border-line-strong`, `rounded-control`, `shadow-glow-2`). See `src/styles.css`.
@@ -64,6 +64,14 @@ Set on `<html>`:
 - `data-theme`: `light` | `dark` (omit to follow the system)
 - `data-radius`: `pill` (default) | `soft` | `sharp`
 - `data-glow`: `off` | `soft` (default) | `max`
+
+## Primary and liquid
+
+Primary is the default tone of every component (Button `solid`, Switch, Checkbox, Radio, Tabs underline). Liquid is opt-in: `variant="liquid"` on Button and Badge, `tone="liquid"` on Switch, Checkbox, Radio, Tabs and Avatar, `variant="glow"` on Card. Use it for one or two accents per screen.
+
+## Layout
+
+`zz-container` (+ `zz-container-narrow` / `zz-container-wide`) centers the page and adds responsive gutters. `zz-grid` is the 4 → 12 column grid. Tailwind utilities: `max-w-narrow|default|wide`, `p-gutter`, `gap-grid`, `py-section`, `gap-section`, `gap-stack`.
 
 ## Figma
 

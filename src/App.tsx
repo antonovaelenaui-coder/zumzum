@@ -9,7 +9,8 @@ import { BadgePage, CardPage, SwitchPage } from "./docs/pages/MorePages";
 import { CheckboxPage, RadioPage, SelectPage } from "./docs/pages/FormPages";
 import { AvatarPage, ListPage, TabsPage, TextareaPage, TooltipPage } from "./docs/pages/NewPages";
 import { LinkPage, SeparatorPage, SkeletonPage } from "./docs/pages/BasicPages";
-import { Button } from "./components/ui";
+import { Button, ToastProvider } from "./components/ui";
+import { AlertPage, DialogPage, DrawerPage, DropdownMenuPage, LayoutPage, NavbarPage, SidebarPage, TablePage, ToastPage } from "./docs/pages/GeneralPages";
 import type { ComponentType } from "react";
 
 const pages: Record<string, ComponentType> = {
@@ -32,6 +33,15 @@ const pages: Record<string, ComponentType> = {
   avatar: AvatarPage,
   tooltip: TooltipPage,
   list: ListPage,
+  layout: LayoutPage,
+  alert: AlertPage,
+  toast: ToastPage,
+  dialog: DialogPage,
+  drawer: DrawerPage,
+  "dropdown-menu": DropdownMenuPage,
+  table: TablePage,
+  navbar: NavbarPage,
+  sidebar: SidebarPage,
 };
 
 function NotFound({ route }: { route: string }) {
@@ -50,8 +60,10 @@ export default function App() {
   const [settings, set] = useSettings();
   const Page = pages[route];
   return (
-    <Layout route={route} s={settings} set={set}>
-      {Page ? <Page key={route} /> : <NotFound route={route} />}
-    </Layout>
+    <ToastProvider>
+      <Layout route={route} s={settings} set={set}>
+        {Page ? <Page key={route} /> : <NotFound route={route} />}
+      </Layout>
+    </ToastProvider>
   );
 }

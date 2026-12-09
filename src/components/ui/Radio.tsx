@@ -34,7 +34,7 @@ export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
 }
 
 export function RadioGroup({
-  value, defaultValue, onValueChange, name, label, hint, error, orientation = "vertical", size = "md", tone = "liquid", disabled, className, children, ...rest
+  value, defaultValue, onValueChange, name, label, hint, error, orientation = "vertical", size = "md", tone = "primary", disabled, className, children, ...rest
 }: RadioGroupProps) {
   const [inner, setInner] = useState(defaultValue);
   const autoId = useId();
@@ -95,7 +95,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
 ) {
   const g = useContext(RadioGroupContext);
   const size = g?.size ?? sizeProp ?? "md";
-  const tone = g?.tone ?? toneProp ?? "liquid";
+  const tone = g?.tone ?? toneProp ?? "primary";
   const disabled = g?.disabled || disabledProp;
   const autoId = useId();
   const inputId = id ?? autoId;

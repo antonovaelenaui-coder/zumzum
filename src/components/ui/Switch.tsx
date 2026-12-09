@@ -11,7 +11,7 @@ export interface SwitchProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
   size?: SwitchSize;
-  /** `liquid` gradient track (default) or flat `primary`. */
+  /** Flat `primary` track (default) or the `liquid` gradient as an accent. */
   tone?: SwitchTone;
   label?: ReactNode;
   description?: ReactNode;
@@ -22,7 +22,7 @@ const thumb: Record<SwitchSize, string> = { sm: "size-4", md: "size-6", lg: "siz
 const shift: Record<SwitchSize, string> = { sm: "translate-x-4", md: "translate-x-6", lg: "translate-x-8" };
 
 export function Switch({
-  checked, defaultChecked = false, onCheckedChange, size = "md", tone = "liquid", label, description, disabled, className, onClick, ...rest
+  checked, defaultChecked = false, onCheckedChange, size = "md", tone = "primary", label, description, disabled, className, onClick, ...rest
 }: SwitchProps) {
   const [inner, setInner] = useState(defaultChecked);
   const on = checked ?? inner;

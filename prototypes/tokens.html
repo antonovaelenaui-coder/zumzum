@@ -287,14 +287,15 @@ footer { padding: var(--zz-space-48) 0; border-top: var(--zz-border-width-hairli
   function mv(path, theme) { return byPath["mapped." + path][theme].value; }
 
   // Stats + architecture
+  var TY = T.responsive.filter(function (r) { return !r.name; }); // typography only; layout tokens carry a name
   var colors = T.brand.filter(function (t) { return t.type === "color"; }).length;
-  $("#stats").innerHTML = [["Brand", T.brand.length], ["Alias", T.alias.length], ["Mapped", T.mapped.length + " × 2 themes"], ["Responsive", T.responsive.length + " type levels"], ["Raw colors", colors]]
+  $("#stats").innerHTML = [["Brand", T.brand.length], ["Alias", T.alias.length], ["Mapped", T.mapped.length + " × 2 themes"], ["Responsive", TY.length + " type levels + " + (T.responsive.length - TY.length) + " layout"], ["Raw colors", colors]]
     .map(function (s) { return '<span class="stat">' + s[0] + ' <b>' + s[1] + '</b></span>'; }).join("");
   $("#arch").innerHTML = [
     ["Brand", T.brand.length, "Raw values only: hex colors, px, ms. No meaning.", "--zz-color-acid-400"],
     ["Alias", T.alias.length, "Gives meaning: primary, success, neutral… References brand only. One mode.", "--zz-primary-400"],
     ["Mapped", T.mapped.length, "What components use: surface, text, icon, border, elevation. Light + dark.", "--zz-surface-primary"],
-    ["Responsive", T.responsive.length, "Type sizes per breakpoint: hero, h1–h6, paragraph, caption, label.", "--zz-type-h1-size"]
+    ["Responsive", T.responsive.length, "Type sizes and layout (gutter, grid, section gap) per breakpoint.", "--zz-layout-gutter"]
   ].map(function (l, i) { return '<div class="card layer"><span class="label">Layer ' + (i + 1) + (i < 2 ? " →" : "") + '</span><span class="layer__n">' + l[1] + '</span><h3>' + l[0] + '</h3><p>' + l[2] + '</p><span class="code">' + l[3] + '</span></div>'; }).join("");
 
   // Brand scales
@@ -385,7 +386,7 @@ footer { padding: var(--zz-space-48) 0; border-top: var(--zz-border-width-hairli
   $("#weights").innerHTML = wts.map(function (t) { return '<span style="font-weight:' + t.value + '">Zum<small>' + t.path.split(".").pop() + ' ' + t.value + '</small></span>'; }).join("") +
     '<span style="font-weight:800;font-variation-settings:\'wdth\' 75">Zum<small>condensed 75</small></span><span style="font-weight:800;font-variation-settings:\'wdth\' 100">Zum<small>normal 100</small></span>';
   var samples = { hero: "zumzum", h1: "Liquid interfaces", h2: "Colors that melt", h3: "Surfaces that breathe", h4: "Buttons that squish", h5: "A section lead in medium", h6: "Condensed subhead", "paragraph-lg": "Lead paragraph for intros and cards.", "paragraph-md": "Body text. Calm and plain, so the glow has something to glow against.", "paragraph-sm": "Helper text and captions with a bit less weight.", caption: "Caption · metadata · 12px", label: "Label / token / 01" };
-  $("#typeScale").innerHTML = T.responsive.map(function (r) {
+  $("#typeScale").innerHTML = TY.map(function (r) {
     var k = r.key, isHero = k === "hero";
     var style = "font-family:var(--zz-type-" + k + "-family);font-size:var(--zz-type-" + k + "-size);line-height:var(--zz-type-" + k + "-line-height);font-weight:var(--zz-type-" + k + "-weight);letter-spacing:var(--zz-type-" + k + "-tracking);font-variation-settings:'wdth' " + r.width + ",'opsz' " + (parseInt(r.desktop["text-size"]) > 40 ? 96 : 24) + (k === "label" ? ";text-transform:uppercase" : "") + (isHero ? ";background:var(--zz-gradient-wordmark);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(88px,18vw,240px)" : "");
     return '<div class="tyrow"><div><span class="code" style="font-weight:600">' + k + '</span><div class="desc">desktop ' + r.desktop["text-size"] + ' · mobile ' + r.mobile["text-size"] + '<br>line ' + r.desktop["line-height"] + ' · weight ' + r.weight + ' · width ' + r.width + ' · tracking ' + r.tracking + '</div></div><p class="tyrow__s" style="' + style + '">' + samples[k] + '</p></div>';

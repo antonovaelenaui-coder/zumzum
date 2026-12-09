@@ -11,9 +11,9 @@ const a11y = (items: string[]) => (
 );
 
 /* ---------------- Tabs ---------------- */
-function TabsDemo({ variant, size = "md" }: { variant: "segmented" | "underline"; size?: "sm" | "md" | "lg" }) {
+function TabsDemo({ variant, size = "md", tone }: { variant: "segmented" | "underline"; size?: "sm" | "md" | "lg"; tone?: "primary" | "liquid" }) {
   return (
-    <Tabs variant={variant} size={size} defaultValue="overview" className="w-full max-w-md">
+    <Tabs variant={variant} size={size} tone={tone} defaultValue="overview" className="w-full max-w-md">
       <TabsList aria-label="Account">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="activity">Activity</TabsTrigger>
@@ -37,7 +37,7 @@ export function TabsPage() {
       title="Tabs"
       description="Switch between views of the same thing. Segmented for compact toggles, underline for page sections."
       importLine={`import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <Tabs> from "@/components/ui": <Tabs variant="segmented" | "underline" size="sm" | "md" | "lg" defaultValue="a"> with <TabsList aria-label> holding <TabsTrigger value icon? disabled?>, and one <TabsContent value> per tab. Controlled: value + onValueChange. Use 2–5 tabs with short labels.`}
+      prompt={`Use the ZumZum UI <Tabs> from "@/components/ui": <Tabs variant="segmented" | "underline" size="sm" | "md" | "lg" tone="primary" | "liquid" (default "primary"; liquid only changes the underline indicator) defaultValue="a"> with <TabsList aria-label> holding <TabsTrigger value icon? disabled?>, and one <TabsContent value> per tab. Controlled: value + onValueChange. Use 2–5 tabs with short labels.`}
       sections={[
         {
           id: "segmented", title: "Segmented",
@@ -50,8 +50,13 @@ export function TabsPage() {
         },
         {
           id: "underline", title: "Underline",
-          description: "A line under the row, gradient under the selected tab. For sections of a page.",
-          content: <Example center={false} code={`<Tabs variant="underline" defaultValue="overview">…</Tabs>`}><TabsDemo variant="underline" /></Example>,
+          description: "A line under the row and a primary line under the selected tab. For sections of a page. tone=\"liquid\" turns the indicator into the gradient.",
+          content: (
+            <Example center={false} className="flex flex-col gap-8" code={`<Tabs variant="underline" defaultValue="overview">…</Tabs>\n<Tabs variant="underline" tone="liquid" defaultValue="overview">…</Tabs>`}>
+              <TabsDemo variant="underline" />
+              <TabsDemo variant="underline" tone="liquid" />
+            </Example>
+          ),
         },
         {
           id: "sizes", title: "Sizes",
@@ -90,6 +95,7 @@ export function TabsPage() {
             <PropsTable rows={[
               { name: "variant", type: '"segmented" | "underline"', default: '"segmented"', description: "Track style." },
               { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Item height and type size." },
+              { name: "tone", type: '"primary" | "liquid"', default: '"primary"', description: "Underline indicator: flat primary or the liquid gradient. Segmented is the same in both." },
               { name: "value / defaultValue", type: "string", description: "Selected tab, controlled or not." },
               { name: "onValueChange", type: "(value: string) => void", description: "Called when a tab is chosen." },
               { name: "<TabsTrigger>", type: "value, icon?, disabled?", description: "One tab button." },
@@ -118,9 +124,9 @@ export function AvatarPage() {
     <DocPage
       group="Base"
       title="Avatar"
-      description="A person or account in a circle: photo, initials on the aurora gradient, or an icon. Five sizes, an online dot and groups."
+      description="A person or account in a circle: photo, initials or an icon. Calm neutral initials by default, primary or liquid as an accent. Five sizes, an online dot and groups."
       importLine={`import { Avatar, AvatarGroup } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <Avatar> from "@/components/ui". Props: size "xs" | "sm" | "md" | "lg" | "xl" (24/32/40/56/80px), src + alt for a photo, initials (2 letters), icon, status (green online dot). It falls back from image to initials to icon. Group with <AvatarGroup size="sm" | "md" max={3}>.`}
+      prompt={`Use the ZumZum UI <Avatar> from "@/components/ui". Props: size "xs" | "sm" | "md" | "lg" | "xl" (24/32/40/56/80px), src + alt for a photo, initials (2 letters), tone "neutral" | "primary" | "liquid" for initials (default "neutral"), icon, status (green online dot). It falls back from image to initials to icon. Group with <AvatarGroup size="sm" | "md" max={3}>.`}
       sections={[
         {
           id: "types", title: "Types",
@@ -131,6 +137,17 @@ export function AvatarPage() {
               <Avatar src="data:," alt="Max R." initials="MR" />
               <Avatar aria-label="Guest" />
               <Avatar icon={<Music aria-hidden />} aria-label="Music bot" />
+            </Example>
+          ),
+        },
+        {
+          id: "tones", title: "Tones",
+          description: "Initials are neutral by default. primary for the current user, liquid as a rare accent.",
+          content: (
+            <Example code={`<Avatar initials="AK" />\n<Avatar initials="AK" tone="primary" />\n<Avatar initials="AK" tone="liquid" />`}>
+              <Avatar initials="AK" />
+              <Avatar initials="AK" tone="primary" />
+              <Avatar initials="AK" tone="liquid" />
             </Example>
           ),
         },
@@ -172,6 +189,7 @@ export function AvatarPage() {
               { name: "size", type: '"xs" | "sm" | "md" | "lg" | "xl"', default: '"md"', description: "24 / 32 / 40 / 56 / 80px." },
               { name: "src / alt", type: "string", description: "Photo. alt is the person's name." },
               { name: "initials", type: "string", description: "Up to 2 letters." },
+              { name: "tone", type: '"neutral" | "primary" | "liquid"', default: '"neutral"', description: "Fill behind the initials." },
               { name: "icon", type: "ReactNode", default: "User icon", description: "When there is no photo or initials." },
               { name: "status", type: "boolean", default: "false", description: "Green online dot." },
               { name: "<AvatarGroup>", type: 'size "sm" | "md", max', default: "max 3", description: "Overlap with a +N counter." },

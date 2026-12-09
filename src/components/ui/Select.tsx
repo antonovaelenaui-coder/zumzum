@@ -5,7 +5,7 @@ import {
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, CircleAlert } from "lucide-react";
 import { cn } from "../../lib/cn";
-import { useFloating } from "./floating";
+import { portalRoot, useFloating } from "./floating";
 import { fieldPadX, fieldSizes, fieldVariants, type InputSize, type InputVariant } from "./Input";
 
 export interface SelectOption {
@@ -270,7 +270,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
               </div>
             );
           })}
-        </div>, document.body)}
+        </div>, portalRoot(wrapRef.current))}
       </div>
 
       {error ? (

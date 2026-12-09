@@ -87,6 +87,11 @@ brand = {
     },
     "z-index": {k: t(v, "number") for k, v in [("base", 0), ("raised", 10), ("dropdown", 100), ("sticky", 200), ("overlay", 300), ("modal", 400), ("toast", 500), ("tooltip", 600)]},
     "breakpoint": {k: t("%dpx" % v, "dimension") for k, v in [("sm", 375), ("md", 768), ("lg", 1280), ("xl", 1440)]},
+    "container": {
+        "narrow": t("720px", "dimension", "Max content width for reading: articles, forms, settings"),
+        "default": t("1200px", "dimension", "Max content width for most pages"),
+        "wide": t("1440px", "dimension", "Max content width for dashboards and full-bleed layouts"),
+    },
 }
 # Intermediate spacing step outside the main 4/8/12/16/24/32 rhythm (Button lg padding).
 brand["spacing"]["28"] = t("28px", "dimension", "Intermediate step: Button lg padding")
@@ -250,9 +255,23 @@ responsive = {
     "label": ty(12, 12, 1.3, 0, "medium", "normal", "wide", family="mono", desc="Mono uppercase labels and token names"),
 }
 
+# Layout: one value per mode (mobile below the md breakpoint, desktop from md up).
+def lay(desk, mob, type_="dimension", desc=None):
+    d = {"$type": type_, "$value": {"desktop": desk, "mobile": mob}}
+    if desc: d["$description"] = desc
+    return d
+S = lambda v: ref("brand.spacing.%d" % v)
+responsive["layout"] = {
+    "gutter": lay(S(32), S(16), desc="Side padding of the page container"),
+    "grid-columns": lay(12, 4, "number", "Columns of the page grid"),
+    "grid-gap": lay(S(24), S(16), desc="Gap between grid columns and cards"),
+    "section-gap": lay(S(128), S(64), desc="Vertical space between page sections"),
+    "stack-gap": lay(S(48), S(32), desc="Space between blocks inside a section, e.g. heading and content"),
+}
+
 
 tokens = {
-    "$description": "ZumZum UI design tokens. Layers: brand (raw) -> alias (meaning) -> mapped (light/dark) + responsive (type). Component sizes are variants, not tokens.",
+    "$description": "ZumZum UI design tokens. Layers: brand (raw) -> alias (meaning) -> mapped (light/dark) + responsive (type and layout, mobile/desktop). Component sizes are variants, not tokens.",
     "brand": brand, "alias": alias, "mapped": mapped, "responsive": responsive,
 }
 json.dump(tokens, open(OUT, "w"), indent=2)

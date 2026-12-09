@@ -21,7 +21,7 @@ export function Introduction() {
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {[
-          { icon: <Droplets />, t: "Liquid by default", d: "Flowing gradients, goo shapes and glass are tokens, not one-off effects." },
+          { icon: <Droplets />, t: "Liquid when you want it", d: "Calm primary by default. Flowing gradients, glass and glow are tokens you turn on, not one-off effects." },
           { icon: <Palette />, t: "Light + dark", d: "Every color token has a light and a dark value, checked for WCAG AA." },
           { icon: <SwatchBook />, t: "Theme in one line", d: "Switch radius (pill, soft, sharp) and glow (off, soft, max) for the whole system." },
           { icon: <Bot />, t: "AI-ready", d: "Copy a prompt from any page to hand the component to your coding assistant." },
@@ -44,7 +44,7 @@ export function Introduction() {
             <Badge variant="liquid" mono icon={<Sparkles />}>Live</Badge>
           </div>
           <Input label="Email" placeholder="user@example.com" variant="glass" />
-          <Switch defaultChecked label="Notify me when it glows" />
+          <Switch tone="liquid" defaultChecked label="Notify me when it glows" />
           <Button variant="liquid" size="lg" fullWidth>Get early access</Button>
         </Card>
       </section>
@@ -78,6 +78,7 @@ export function Theming() {
       sections={[
         { id: "theme", title: "Light and dark", description: "Mapped tokens switch automatically with the system setting. Force a theme with data-theme.", content: <CodeBlock className="rounded-card" code={`<html data-theme="dark">  <!-- or "light"; omit to follow the system -->`} /> },
         { id: "radius", title: "Radius", description: "pill (default) gives round controls and big cards. soft is friendly SaaS. sharp is technical and dense.", content: <CodeBlock className="rounded-card" code={`<html data-radius="pill">  <!-- "pill" | "soft" | "sharp" -->`} /> },
+        { id: "tone", title: "Primary and liquid", description: "Primary is the default everywhere: solid buttons, switches, checkboxes, tabs. Liquid is the accent: a tone or variant you add to one or two things per screen.", content: <CodeBlock className="rounded-card" code={`<Switch />                 {/* primary */}\n<Switch tone="liquid" />   {/* accent */}\n<Button variant="liquid">Get early access</Button>`} /> },
         { id: "glow", title: "Glow", description: "Depth in ZumZum is light, not shadow. Turn it down for calm products or up for launch pages.", content: <CodeBlock className="rounded-card" code={`<html data-glow="soft">  <!-- "off" | "soft" | "max" -->`} /> },
         { id: "tokens", title: "Using tokens in your own UI", description: "Use the Tailwind utilities from the bridge. Never hard-code hex values.", content: <CodeBlock className="rounded-card" code={`<div className="bg-surface-raised text-fg border border-line rounded-card shadow-glow-2">\n  <p className="text-fg-subtle">Secondary text</p>\n</div>`} /> },
       ]}

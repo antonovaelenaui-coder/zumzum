@@ -6,6 +6,7 @@ export const nav: NavGroup[] = [
     { id: "introduction", title: "Introduction" },
     { id: "installation", title: "Installation" },
     { id: "theming", title: "Theming" },
+    { id: "layout", title: "Layout", isNew: true },
   ] },
   { title: "Base", items: [
     { id: "button", title: "Button", isNew: true },
@@ -27,16 +28,22 @@ export const nav: NavGroup[] = [
   { title: "Navigation", items: [
     { id: "tabs", title: "Tabs", isNew: true },
     { id: "link", title: "Link", isNew: true },
-    { id: "sidebar", title: "Sidebar", soon: true },
+    { id: "navbar", title: "Navbar", isNew: true },
+    { id: "sidebar", title: "Sidebar", isNew: true },
   ] },
   { title: "Overlays", items: [
-    { id: "modal", title: "Modal", soon: true },
+    { id: "dialog", title: "Dialog", isNew: true },
+    { id: "drawer", title: "Drawer", isNew: true },
+    { id: "dropdown-menu", title: "Dropdown menu", isNew: true },
     { id: "tooltip", title: "Tooltip", isNew: true },
-    { id: "toast", title: "Toast", soon: true },
+  ] },
+  { title: "Feedback", items: [
+    { id: "alert", title: "Alert", isNew: true },
+    { id: "toast", title: "Toast", isNew: true },
   ] },
   { title: "Data", items: [
     { id: "list", title: "List item and Stat", isNew: true },
-    { id: "table", title: "Table", soon: true },
+    { id: "table", title: "Table", isNew: true },
     { id: "chart", title: "Chart", soon: true },
   ] },
 ];
