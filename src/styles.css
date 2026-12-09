@@ -193,11 +193,10 @@
   }
 
   /* Spinning conic gradient (logo dot, docs nav indicator, Card glow ring).
-     Built here from the liquid tokens instead of var(--zz-gradient-conic): that token is resolved on :root,
-     where --zz-angle is fixed at 0deg, so it would never turn. The colors are the same as the token's. */
+     The angle is added here, on the element: a var() inside a token is resolved on :root and would stay at 0deg.
+     The colors come from --zz-gradient-conic-stops. */
   .zz-conic, .zz-glow-ring::before, .zz-glow-ring::after {
-    background-image: conic-gradient(from var(--zz-angle, 0deg),
-      var(--zz-liquid-ion), var(--zz-liquid-acid), var(--zz-liquid-ember), var(--zz-liquid-magma), var(--zz-liquid-volt), var(--zz-liquid-ion));
+    background-image: conic-gradient(from var(--zz-angle, 0deg), var(--zz-gradient-conic-stops));
     animation: zz-spin var(--zz-duration-ambient-spin) linear infinite;
   }
 

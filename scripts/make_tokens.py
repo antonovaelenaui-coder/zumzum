@@ -31,7 +31,11 @@ brand = {
         "zumzum": t("linear-gradient(100deg, %s, %s 25%%, %s 50%%, %s 75%%, %s)" % (L["ion"], L["acid"], L["ember"], L["magma"], L["ion"]), "gradient", "Signature liquid flow: ion, acid, ember, magma"),
         "aurora": t("linear-gradient(100deg, %s, %s 50%%, %s)" % (L["volt"], L["ion"], L["acid"]), "gradient", "Cold flow: volt, ion, acid"),
         "magma": t("linear-gradient(100deg, %s, %s)" % (L["ember"], L["magma"]), "gradient", "Hot flow: ember, magma"),
-        "conic": t("conic-gradient(from var(--zz-angle, 0deg), %s, %s, %s, %s, %s, %s)" % (L["ion"], L["acid"], L["ember"], L["magma"], L["volt"], L["ion"]), "gradient", "Rotating ring for glow borders"),
+        # A var() inside a token is resolved on :root, so a token can't carry the spin angle.
+        # The colors live in conic-stops; the element adds the angle:
+        # conic-gradient(from var(--zz-angle), var(--zz-gradient-conic-stops)) + animation: zz-spin.
+        "conic": t("conic-gradient(%s, %s, %s, %s, %s, %s)" % (L["ion"], L["acid"], L["ember"], L["magma"], L["volt"], L["ion"]), "gradient", "Static conic ring. To spin it, use conic-stops with --zz-angle"),
+        "conic-stops": t("%s, %s, %s, %s, %s, %s" % (L["ion"], L["acid"], L["ember"], L["magma"], L["volt"], L["ion"]), "gradientStops", "Colors of the spinning ring: conic-gradient(from var(--zz-angle), var(--zz-gradient-conic-stops))"),
     },
     "font": {
         "family": {

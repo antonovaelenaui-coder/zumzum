@@ -129,7 +129,8 @@
   --zz-gradient-zumzum: linear-gradient(100deg, #34E7FF, #C8FF2E 25%, #FF8A3D 50%, #FF4D8D 75%, #34E7FF);
   --zz-gradient-aurora: linear-gradient(100deg, #4D5BFF, #34E7FF 50%, #C8FF2E);
   --zz-gradient-magma: linear-gradient(100deg, #FF8A3D, #FF4D8D);
-  --zz-gradient-conic: conic-gradient(from var(--zz-angle, 0deg), #34E7FF, #C8FF2E, #FF8A3D, #FF4D8D, #4D5BFF, #34E7FF);
+  --zz-gradient-conic: conic-gradient(#34E7FF, #C8FF2E, #FF8A3D, #FF4D8D, #4D5BFF, #34E7FF);
+  --zz-gradient-conic-stops: #34E7FF, #C8FF2E, #FF8A3D, #FF4D8D, #4D5BFF, #34E7FF;
   --zz-font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --zz-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --zz-font-weight-light: 300;
