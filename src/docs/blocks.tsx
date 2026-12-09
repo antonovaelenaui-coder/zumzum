@@ -69,29 +69,46 @@ export function Example({ children, code, center = true, className }: { children
 
 export interface PropRow { name: string; type: string; default?: string; description: string }
 
-export function PropsTable({ rows }: { rows: PropRow[] }) {
+export function PropsTable({ rows, variant = "props" }: { rows: PropRow[]; variant?: "props" | "tokens" }) {
+  const tokens = variant === "tokens";
+  const headers = tokens ? ["Token", "Value", "Description"] : ["Prop", "Type", "Default", "Description"];
   return (
-    <div className="overflow-x-auto rounded-card border border-line">
-      <table className="w-full border-collapse text-left text-sm">
-        <thead className="bg-surface-glass">
-          <tr>
-            {["Prop", "Type", "Default", "Description"].map((h) => (
-              <th key={h} className="border-b border-line-strong px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.06em] text-fg-subtle">{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name} className="align-top">
-              <td className="border-b border-line px-4 py-3 font-mono text-[13px] font-medium text-fg">{r.name}</td>
-              <td className="border-b border-line px-4 py-3 font-mono text-[13px] text-fg-info">{r.type}</td>
-              <td className="border-b border-line px-4 py-3 font-mono text-[13px] text-fg-subtle">{r.default ?? "—"}</td>
-              <td className="border-b border-line px-4 py-3 text-fg-subtle">{r.description}</td>
+    <>
+      {/* Mobile: stacked list, so long names and descriptions stay readable */}
+      <ul className="divide-y divide-line rounded-card border border-line md:hidden">
+        {rows.map((r) => (
+          <li key={r.name} className="flex flex-col gap-1 px-4 py-3 text-sm">
+            <span className="break-all font-mono text-[13px] font-medium text-fg">{r.name}</span>
+            <span className="font-mono text-[13px] text-fg-info">
+              {r.type}
+              {!tokens && r.default && <span className="text-fg-subtle"> · default {r.default}</span>}
+            </span>
+            <span className="text-fg-subtle">{r.description}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-card border border-line md:block">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead className="bg-surface-glass">
+            <tr>
+              {headers.map((h) => (
+                <th key={h} className="border-b border-line-strong px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.06em] text-fg-subtle">{h}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.name} className="align-top">
+                <td className="border-b border-line px-4 py-3 font-mono text-[13px] font-medium text-fg">{r.name}</td>
+                <td className="border-b border-line px-4 py-3 font-mono text-[13px] text-fg-info">{r.type}</td>
+                {!tokens && <td className="border-b border-line px-4 py-3 font-mono text-[13px] text-fg-subtle">{r.default ?? "—"}</td>}
+                <td className="border-b border-line px-4 py-3 text-fg-subtle">{r.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 

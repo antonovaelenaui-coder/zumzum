@@ -24,7 +24,7 @@ export function LayoutPage() {
         {
           id: "tokens", title: "Tokens",
           content: (
-            <PropsTable rows={[
+            <PropsTable variant="tokens" rows={[
               { name: "--zz-container-narrow", type: "720px", description: "Reading width: articles, forms, settings. max-w-narrow" },
               { name: "--zz-container-default", type: "1200px", description: "Most pages. max-w-default" },
               { name: "--zz-container-wide", type: "1440px", description: "Dashboards, full-bleed layouts. max-w-wide" },
