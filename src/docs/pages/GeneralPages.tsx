@@ -8,6 +8,7 @@ import {
   TableHeader, TableRow, Textarea, useToast, type SortDirection,
 } from "../../components/ui";
 import { CodeBlock, DocPage, Example, PropsTable } from "../blocks";
+import { brandGroup, leaf } from "../tokens";
 
 const a11y = (items: string[]) => (
   <ul className="m-0 flex list-disc flex-col gap-2 pl-5 text-fg-subtle">{items.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -17,7 +18,7 @@ const a11y = (items: string[]) => (
 export function LayoutPage() {
   return (
     <DocPage
-      group="Getting started"
+      group="Foundations"
       title="Layout"
       description="Page container, side gutters, grid and section spacing. Two modes like the type scale: mobile below 768px, desktop from 768px."
       sections={[
@@ -64,6 +65,20 @@ export function LayoutPage() {
                 <div className="col-span-4 rounded-[var(--zz-radius-sm)] bg-surface-neutral-selected p-3 text-sm text-fg-inverse">col-span-4</div>
               </div>
             </>
+          ),
+        },
+        {
+          id: "breakpoints", title: "Breakpoints",
+          description: "Design and test at these four widths. Responsive tokens switch from mobile to desktop at md (768px).",
+          content: (
+            <PropsTable variant="tokens" rows={brandGroup("breakpoint").map((t) => ({ name: t.name, type: String(t.value), description: `${leaf(t.path)}${leaf(t.path) === "md" ? " · mobile → desktop switch" : ""}` }))} />
+          ),
+        },
+        {
+          id: "z-index", title: "Layers (z-index)",
+          description: "Fixed order for things that float. Use the token, never a raw number.",
+          content: (
+            <PropsTable variant="tokens" rows={brandGroup("z-index").map((t) => ({ name: t.name, type: String(t.value), description: leaf(t.path) }))} />
           ),
         },
         {

@@ -27,7 +27,8 @@ export interface SegmentedControlProps extends Omit<HTMLAttributes<HTMLDivElemen
   "aria-label": string;
 }
 
-const heights: Record<SegmentedSize, string> = { sm: "h-7 px-3 text-sm", md: "h-10 px-4 text-base", lg: "h-12 px-5 text-base" };
+const heights: Record<SegmentedSize, string> = { sm: "h-7 text-sm", md: "h-10 text-base", lg: "h-12 text-base" };
+const padX: Record<SegmentedSize, string> = { sm: "px-3", md: "px-4", lg: "px-5" };
 
 /**
  * Picks one of 2–5 options in place: view mode, period, units. Works like a radio group.
@@ -78,11 +79,13 @@ export function SegmentedControl({
             disabled={o.disabled}
             onClick={() => select(o.value)}
             className={cn(
-              "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium [&_svg]:size-4",
+              !fullWidth && "shrink-0",
+              "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium [&_svg]:size-4",
               "transition-[background-color,color,box-shadow] duration-[var(--zz-duration-base)] ease-liquid",
               "focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40",
               heights[size],
-              fullWidth && "flex-1",
+              // Full width: each segment is as wide as its label plus an equal share of the rest; tighter padding.
+              fullWidth ? "min-w-0 flex-auto px-2" : padX[size],
               on
                 ? tone === "primary" ? "bg-surface-primary text-fg-on-primary" : "bg-surface-raised text-fg shadow-glow-1"
                 : "text-fg-subtle enabled:hover:bg-surface-neutral-hover enabled:hover:text-fg",

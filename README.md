@@ -6,7 +6,7 @@ A liquid, glowing design system for React and Tailwind CSS: hot "liquid" colors 
 
 A general-purpose system for responsive web: sites, apps and dashboards. Calm **primary** is the default everywhere; **liquid** (gradients, glass, glow) is the accent you add to one or two things per screen. Radius and glow are theme switches, so the same components go from quiet to loud.
 
-Status: **v0.1**. Docs site with 35 components:
+Status: **v0.1**. Docs site with Foundations pages (Tokens, Colors, Typography, Spacing, Shape, Elevation and effects, Motion, Layout) and 35 components:
 
 - Base: Button, Badge, Card, Avatar, Separator, Skeleton
 - Forms: Input, Switch, Checkbox, Radio, Textarea, Select, Slider, Segmented control, File upload, Date picker (with Calendar)
@@ -39,10 +39,11 @@ tokens/
   tokens.json      source of truth (DTCG-style)
   tokens.css       generated --zz-* variables (light + dark)
   tokens.data.js   generated data for the token browser
+  tokens.data.json generated data for the docs Foundations pages
 scripts/
   scales.py        generates the 50–900 color scales (OKLCH)
   make_tokens.py   assembles tokens.json (brand -> alias -> mapped + responsive)
-  build-tokens.mjs tokens.json -> tokens.css + tokens.data.js
+  build-tokens.mjs tokens.json -> tokens.css + tokens.data.js + tokens.data.json
 prototypes/        early static pages: showcase, token browser, fintech dashboard demo
 ```
 

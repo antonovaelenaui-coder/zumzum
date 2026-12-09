@@ -15,6 +15,9 @@ import {
   AccordionPage, BreadcrumbsPage, DatePickerPage, EmptyStatePage, FileUploadPage, PaginationPage, PopoverPage, ProgressPage,
   SegmentedControlPage, SliderPage,
 } from "./docs/pages/CorePages";
+import {
+  ColorsPage, ElevationPage, FoundationsOverviewPage, MotionPage, ShapePage, SpacingPage, TypographyPage,
+} from "./docs/pages/FoundationsPages";
 import type { ComponentType } from "react";
 
 const pages: Record<string, ComponentType> = {
@@ -38,6 +41,13 @@ const pages: Record<string, ComponentType> = {
   tooltip: TooltipPage,
   list: ListPage,
   layout: LayoutPage,
+  tokens: FoundationsOverviewPage,
+  colors: ColorsPage,
+  typography: TypographyPage,
+  spacing: SpacingPage,
+  shape: ShapePage,
+  elevation: ElevationPage,
+  motion: MotionPage,
   alert: AlertPage,
   toast: ToastPage,
   dialog: DialogPage,

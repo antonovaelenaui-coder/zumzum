@@ -6,6 +6,15 @@ export const nav: NavGroup[] = [
     { id: "introduction", title: "Introduction" },
     { id: "installation", title: "Installation" },
     { id: "theming", title: "Theming" },
+  ] },
+  { title: "Foundations", items: [
+    { id: "tokens", title: "Tokens", isNew: true },
+    { id: "colors", title: "Colors", isNew: true },
+    { id: "typography", title: "Typography", isNew: true },
+    { id: "spacing", title: "Spacing", isNew: true },
+    { id: "shape", title: "Shape", isNew: true },
+    { id: "elevation", title: "Elevation and effects", isNew: true },
+    { id: "motion", title: "Motion", isNew: true },
     { id: "layout", title: "Layout", isNew: true },
   ] },
   { title: "Base", items: [
