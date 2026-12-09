@@ -11,6 +11,10 @@ import { AvatarPage, ListPage, TabsPage, TextareaPage, TooltipPage } from "./doc
 import { LinkPage, SeparatorPage, SkeletonPage } from "./docs/pages/BasicPages";
 import { Button, ToastProvider } from "./components/ui";
 import { AlertPage, DialogPage, DrawerPage, DropdownMenuPage, LayoutPage, NavbarPage, SidebarPage, TablePage, ToastPage } from "./docs/pages/GeneralPages";
+import {
+  AccordionPage, BreadcrumbsPage, DatePickerPage, EmptyStatePage, FileUploadPage, PaginationPage, PopoverPage, ProgressPage,
+  SegmentedControlPage, SliderPage,
+} from "./docs/pages/CorePages";
 import type { ComponentType } from "react";
 
 const pages: Record<string, ComponentType> = {
@@ -42,6 +46,16 @@ const pages: Record<string, ComponentType> = {
   table: TablePage,
   navbar: NavbarPage,
   sidebar: SidebarPage,
+  progress: ProgressPage,
+  "empty-state": EmptyStatePage,
+  popover: PopoverPage,
+  breadcrumbs: BreadcrumbsPage,
+  pagination: PaginationPage,
+  accordion: AccordionPage,
+  slider: SliderPage,
+  "segmented-control": SegmentedControlPage,
+  "file-upload": FileUploadPage,
+  "date-picker": DatePickerPage,
 };
 
 function NotFound({ route }: { route: string }) {

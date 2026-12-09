@@ -6,7 +6,16 @@ A liquid, glowing design system for React and Tailwind CSS: hot "liquid" colors 
 
 A general-purpose system for responsive web: sites, apps and dashboards. Calm **primary** is the default everywhere; **liquid** (gradients, glass, glow) is the accent you add to one or two things per screen. Radius and glow are theme switches, so the same components go from quiet to loud.
 
-Status: **v0.1**. Docs site with 25 components: Button, Badge, Card, Avatar, Separator, Skeleton, Input, Switch, Checkbox, Radio, Textarea, Select, Tabs, Link, Navbar, Sidebar, Dialog, Drawer, Dropdown menu, Tooltip, Alert, Toast, List item, Stat, Table. Plus layout tokens (container, gutter, grid, section spacing).
+Status: **v0.1**. Docs site with 35 components:
+
+- Base: Button, Badge, Card, Avatar, Separator, Skeleton
+- Forms: Input, Switch, Checkbox, Radio, Textarea, Select, Slider, Segmented control, File upload, Date picker (with Calendar)
+- Navigation: Tabs, Link, Navbar, Sidebar, Breadcrumbs, Pagination
+- Overlays: Dialog, Drawer, Dropdown menu, Tooltip, Popover
+- Feedback: Alert, Toast, Progress, Empty state
+- Data: List item, Stat, Table, Accordion
+
+In code only for now (not in Figma yet): Navbar, Sidebar, Dialog, Drawer, Dropdown menu, Toast, Alert, Table, Slider, Segmented control, File upload, Date picker, Breadcrumbs, Pagination, Popover, Progress, Empty state, Accordion. Plus layout tokens (container, gutter, grid, section spacing).
 
 ## Run
 
@@ -67,7 +76,7 @@ Set on `<html>`:
 
 ## Primary and liquid
 
-Primary is the default tone of every component (Button `solid`, Switch, Checkbox, Radio, Tabs underline). Liquid is opt-in: `variant="liquid"` on Button and Badge, `tone="liquid"` on Switch, Checkbox, Radio, Tabs and Avatar, `variant="glow"` on Card. Use it for one or two accents per screen.
+Primary is the default tone of every component (Button `solid`, Switch, Checkbox, Radio, Tabs underline, Slider, Progress). Liquid is opt-in: `variant="liquid"` on Button and Badge, `tone="liquid"` on Switch, Checkbox, Radio, Tabs, Avatar, Slider and Progress, `variant="glow"` on Card. Use it for one or two accents per screen.
 
 ## Layout
 
@@ -97,7 +106,7 @@ Figma kit (private draft): https://www.figma.com/design/mm7dvC6TuyeXkKF1P4haK3
 - Community listing: the cover image (`community/00-cover.png`) and listing text (`community/listing.md`). The Cover page also has a Credits frame next to the cover.
 - Prototype interactions (Smart animate, wired between variants, so every instance reacts in Present mode): Button hover → pressed; Input and Textarea hover, click → Focus, click again → Filled; Select hover, click → Open, click → Filled; Select/Option hover; Checkbox hover and click to toggle; Radio hover and click to select; Switch click to toggle; Card hover; Tabs/Item hover and click → Selected (other tabs do not deselect, a variant-interaction limit).
 - Every component page has a `<Name> · Docs` frame in the Button docs layout: Anatomy, examples, States, Dark/Light, Specs & tokens, Usage.
-- Differences from code: gradients and elevation are styles, not variables (Figma variables can't hold them). Mapped names that are also groups get `/default` (e.g. `surface/primary/default` = `--zz-surface-primary`, `border/error/default` = `--zz-border-error`). The condensed width axis (wdth 75) isn't available in Figma, so hero and h1 use the normal width. Mapped `elevation/<level>/shadow-<n>/{color,y,blur}` exist only in Figma: they are parts of the composite `--zz-elevation-*` shadows. Button Pressed doesn't show the 96% squish, and the pointer shine isn't drawn. Glass Input combines the `Glass/lg` blur with `Elevation/1` (or `Elevation/3` on focus) as raw effects, because a layer can hold only one effect style. Underlined focus line uses the `Gradient/aurora` paint style. Card Glow ring is a static `Gradient/conic` stroke (`border-width/glow`) plus `Elevation/3`; code spins the ring and adds a 24px blurred copy behind. Card Hover doesn't show the 4px lift, and `padding="none"` exists only in code. The Card `Media` placeholder uses the gradient paint styles instead of a photo. Checkbox/Radio Hover tints the empty box in both; the check pop-in animation isn't drawn. Select: Figma has a custom dropdown (Select/Menu); code still uses the browser's native list until the Select rewrite.
+- Differences from code: gradients and elevation are styles, not variables (Figma variables can't hold them). Mapped names that are also groups get `/default` (e.g. `surface/primary/default` = `--zz-surface-primary`, `border/error/default` = `--zz-border-error`). The condensed width axis (wdth 75) isn't available in Figma, so hero and h1 use the normal width. Mapped `elevation/<level>/shadow-<n>/{color,y,blur}` exist only in Figma: they are parts of the composite `--zz-elevation-*` shadows. Button Pressed doesn't show the 96% squish, and the pointer shine isn't drawn. Glass Input combines the `Glass/lg` blur with `Elevation/1` (or `Elevation/3` on focus) as raw effects, because a layer can hold only one effect style. Underlined focus line uses the `Gradient/aurora` paint style. Card Glow ring is a static `Gradient/conic` stroke (`border-width/glow`) plus `Elevation/3`; code spins the ring and adds a 24px blurred copy behind. Card Hover doesn't show the 4px lift, and `padding="none"` exists only in code. The Card `Media` placeholder uses the gradient paint styles instead of a photo. Checkbox/Radio Hover tints the empty box in both; the check pop-in animation isn't drawn. Select: both Figma (Select/Menu) and code use a custom dropdown.
 
 ## Third-party
 

@@ -86,7 +86,7 @@ function ToastCard({ item, dismiss }: { item: ToastItem; dismiss: (id: number) =
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       className={cn(
-        "pointer-events-auto flex items-start gap-3 rounded-card border border-line bg-surface-raised p-4 text-fg shadow-glow-2",
+        "pointer-events-auto flex items-start gap-3 rounded-card border border-line bg-surface-raised py-4 pl-6 pr-2.5 text-fg shadow-glow-2 md:pr-4",
         "[animation:zz-toast-in_var(--zz-duration-slow)_var(--zz-easing-liquid)]",
       )}
     >
@@ -95,23 +95,26 @@ function ToastCard({ item, dismiss }: { item: ToastItem; dismiss: (id: number) =
         <p className="m-0 font-semibold">{item.title}</p>
         {item.description && <p className="m-0 text-sm text-fg-subtle">{item.description}</p>}
       </div>
-      {item.action && (
+      {/* Same height as the title line, so the buttons sit on its center line; they overflow it evenly. */}
+      <div className="flex h-6 shrink-0 items-center gap-1">
+        {item.action && (
+          <button
+            type="button"
+            onClick={() => { item.action!.onClick(); onClose(); }}
+            className="h-11 shrink-0 rounded-control px-3 text-sm font-semibold text-fg transition-colors hover:bg-surface-neutral-hover md:h-9"
+          >
+            {item.action.label}
+          </button>
+        )}
         <button
           type="button"
-          onClick={() => { item.action!.onClick(); onClose(); }}
-          className="-my-1 h-11 shrink-0 rounded-control px-3 text-sm font-semibold text-fg underline-offset-4 hover:bg-surface-neutral-hover md:h-9"
+          aria-label="Dismiss notification"
+          onClick={onClose}
+          className="grid size-11 shrink-0 place-items-center rounded-control text-fg-subtle transition-colors hover:bg-surface-neutral-hover hover:text-fg md:size-8 [&_svg]:size-4"
         >
-          {item.action.label}
+          <X aria-hidden />
         </button>
-      )}
-      <button
-        type="button"
-        aria-label="Dismiss notification"
-        onClick={onClose}
-        className="-m-2 grid size-11 shrink-0 place-items-center rounded-control text-fg-subtle transition-colors hover:bg-surface-neutral-hover hover:text-fg md:-m-1 md:size-8 [&_svg]:size-4"
-      >
-        <X aria-hidden />
-      </button>
+      </div>
     </li>
   );
 }
