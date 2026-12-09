@@ -6,6 +6,7 @@ import { ContrastBadge, Meta, Swatch, TokenList, TokenName } from "../foundation
 import {
   alias, brand, brandGroup, contrast, counts, grounds, layoutTokens, leaf, mapped, mappedGroup, refLabel, typeStyles, utilityFor,
   type MappedToken,
+  parseColor,
 } from "../tokens";
 
 const p = (text: string) => <p className="m-0 max-w-[68ch] text-fg-subtle">{text}</p>;
@@ -51,11 +52,15 @@ function Chain({ token }: { token: MappedToken }) {
   );
 }
 
-interface FlatToken { name: string; layer: string; value: string }
+interface FlatToken { name: string; layer: string; value: string; swatches?: string[] }
+/** Values that can be drawn as a swatch: plain colors and gradients. */
+const paintable = (...vs: Array<string | number | number[]>) =>
+  vs.map(String).filter((v) => parseColor(v) || /gradient\(/.test(v));
+
 const allTokens: FlatToken[] = [
-  ...brand.map((t) => ({ name: t.name, layer: "Brand", value: Array.isArray(t.value) ? `cubic-bezier(${t.value.join(", ")})` : String(t.value) })),
-  ...alias.map((t) => ({ name: t.name, layer: "Alias", value: `${refLabel(t.ref)} · ${t.value}` })),
-  ...mapped.map((t) => ({ name: t.name, layer: "Mapped", value: `light ${t.light.value} · dark ${t.dark.value}` })),
+  ...brand.map((t) => ({ name: t.name, layer: "Brand", value: Array.isArray(t.value) ? `cubic-bezier(${t.value.join(", ")})` : String(t.value), swatches: t.name.endsWith("-stops") ? [`conic-gradient(${t.value})`] : paintable(t.value) })),
+  ...alias.map((t) => ({ name: t.name, layer: "Alias", value: `${refLabel(t.ref)} · ${t.value}`, swatches: paintable(t.value) })),
+  ...mapped.map((t) => ({ name: t.name, layer: "Mapped", value: `light ${t.light.value} · dark ${t.dark.value}`, swatches: paintable(t.light.value, t.dark.value) })),
   ...layoutTokens.map((t) => ({ name: t.name, layer: "Responsive", value: `mobile ${t.mobile.value} · desktop ${t.desktop.value}` })),
   ...typeStyles.map((t) => ({ name: `--zz-type-${t.key}-size`, layer: "Responsive", value: `mobile ${t.mobile["text-size"]} · desktop ${t.desktop["text-size"]}` })),
 ];
@@ -86,7 +91,16 @@ function AllTokens() {
             <li key={t.name} className="flex flex-col gap-1 px-4 py-3 md:flex-row md:items-center md:gap-4">
               <span className="w-24 shrink-0 font-mono text-xs uppercase tracking-[0.06em] text-fg-subtle">{t.layer}</span>
               <TokenName name={t.name} className="md:w-80 md:shrink-0" />
-              <Meta className="min-w-0 break-words">{t.value}</Meta>
+              <span className="flex min-w-0 items-center gap-3">
+                {t.swatches && t.swatches.length > 0 && (
+                  <span aria-hidden className="flex shrink-0 -space-x-1.5">
+                    {t.swatches.map((c, i) => (
+                      <span key={i} className="size-5 rounded-full border border-line-strong" style={{ background: c }} />
+                    ))}
+                  </span>
+                )}
+                <Meta className="min-w-0 break-words">{t.value}</Meta>
+              </span>
             </li>
           ))}
         </TokenList>
@@ -287,13 +301,24 @@ export function ColorsPage() {
                 ))}
               </ul>
               <TokenList>
-                {brandGroup("gradient").filter((g) => !g.path.endsWith("conic")).map((g) => (
+                {brandGroup("gradient").filter((g) => g.type === "gradient" && !g.path.endsWith("conic")).map((g) => (
                   <li key={g.name} className="flex flex-col gap-2 px-4 py-3">
                     <span className="block h-10 rounded-[var(--zz-radius-sm)]" style={{ background: String(g.value) }} />
                     <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between"><TokenName name={g.name} /><Meta>{g.description}</Meta></div>
                   </li>
                 ))}
               </TokenList>
+              <div className="flex flex-col gap-4 rounded-card border border-line p-4 md:flex-row md:items-center">
+                <span aria-hidden className="zz-conic size-16 shrink-0 rounded-full" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className="font-medium">Spinning ring</span>
+                  <TokenName name="--zz-gradient-conic-stops" />
+                  <span className="text-sm text-fg-subtle">
+                    Colors only, so it can turn. On the element: conic-gradient(from var(--zz-angle), var(--zz-gradient-conic-stops)) with animation zz-spin, or just the zz-conic class.
+                    --zz-gradient-conic is the same ring, standing still.
+                  </span>
+                </div>
+              </div>
             </div>
           ),
         },

@@ -25,6 +25,8 @@ export interface DatePickerProps {
   weekStartsOn?: 0 | 1;
   /** BCP 47 locale for the field text and the calendar. */
   locale?: string;
+  /** Selected day in the calendar: flat `primary` (default) or the `liquid` gradient as an accent. */
+  tone?: "primary" | "liquid";
   /** Form field name. A hidden input carries the date as yyyy-mm-dd. */
   name?: string;
   disabled?: boolean;
@@ -36,7 +38,7 @@ export interface DatePickerProps {
 /** A field that opens a calendar to pick one day: due date, birthday, booking. */
 export function DatePicker({
   variant = "outlined", size = "md", label, placeholder = "Pick a date", hint, error, value, defaultValue = null, onValueChange,
-  min, max, isDateDisabled, weekStartsOn = 1, locale = "en-US", name, disabled, className, ...rest
+  min, max, isDateDisabled, weekStartsOn = 1, locale = "en-US", tone = "primary", name, disabled, className, ...rest
 }: DatePickerProps) {
   const [inner, setInner] = useState<Date | null>(defaultValue);
   const current = value === undefined ? inner : value;
@@ -46,7 +48,7 @@ export function DatePicker({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const id = useId();
-  const floating = useFloating(open, fieldRef, panelRef, { side: "bottom", align: "start", offset: 8 });
+  const floating = useFloating(open, fieldRef, panelRef, { side: "bottom", align: "start", offset: 8, matchWidth: true });
   const invalid = !!error;
 
   const close = (focus = true) => { setOpen(false); if (focus) triggerRef.current?.focus(); };
@@ -118,7 +120,7 @@ export function DatePicker({
           onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } }}
           style={floating.style}
           className={cn(
-            "z-[var(--zz-z-dropdown)] rounded-[var(--zz-radius-lg)] border border-line bg-surface-raised p-3 shadow-glow-2",
+            "z-[var(--zz-z-dropdown)] min-w-fit rounded-[var(--zz-radius-lg)] border border-line bg-surface-raised p-3 shadow-glow-2",
             "[animation:zz-fade-in_var(--zz-duration-fast)_var(--zz-easing-liquid)]",
           )}
         >
@@ -130,6 +132,8 @@ export function DatePicker({
             isDateDisabled={isDateDisabled}
             weekStartsOn={weekStartsOn}
             locale={locale}
+            tone={tone}
+            fullWidth
             autoFocus
           />
         </div>,

@@ -283,13 +283,14 @@ export function BreadcrumbsPage() {
 export function PaginationPage() {
   const [p, setP] = useState(6);
   const [q, setQ] = useState(2);
+  const [l, setL] = useState(3);
   return (
     <DocPage
       group="Navigation"
       title="Pagination"
       description="Moves between pages of a list or table. Below 768px it shrinks to Prev · Page 3 of 10 · Next, so it always fits."
       importLine={`import { Pagination } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <Pagination> from "@/components/ui" under long lists and tables. Props: page (from 1), pageCount, onPageChange, siblings (1), getHref (render pages as links). Below 768px it shows Prev, "Page X of Y" and Next only.`}
+      prompt={`Use the ZumZum UI <Pagination> from "@/components/ui" under long lists and tables. Props: page (from 1), pageCount, onPageChange, siblings (1), getHref (render pages as links), tone "primary" | "liquid" (default "primary"; liquid is an accent, one per screen). Below 768px it shows Prev, "Page X of Y" and Next only.`}
       sections={[
         {
           id: "basic", title: "Many pages",
@@ -309,6 +310,15 @@ export function PaginationPage() {
           ),
         },
         {
+          id: "liquid", title: "Liquid",
+          description: "The current page gets the liquid gradient. An accent: use it on one control per screen.",
+          content: (
+            <Example code={`<Pagination tone="liquid" page={page} pageCount={8} onPageChange={setPage} />`}>
+              <Pagination tone="liquid" page={l} pageCount={8} onPageChange={setL} />
+            </Example>
+          ),
+        },
+        {
           id: "api", title: "API",
           content: (
             <PropsTable rows={[
@@ -317,6 +327,7 @@ export function PaginationPage() {
               { name: "onPageChange", type: "(page: number) => void", description: "Called with the new page." },
               { name: "siblings", type: "number", default: "1", description: "Pages shown on each side of the current one." },
               { name: "getHref", type: "(page: number) => string", description: "Render pages as links instead of buttons." },
+              { name: "tone", type: '"primary" | "liquid"', default: '"primary"', description: "Current page: flat primary or the liquid gradient." },
             ]} />
           ),
         },
@@ -482,14 +493,15 @@ export function SegmentedControlPage() {
       title="Segmented control"
       description="Picks one of 2–5 options in place: view mode, period, units. Works like a radio group. To switch panels of content, use Tabs."
       importLine={`import { SegmentedControl } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <SegmentedControl> from "@/components/ui" to choose one of 2–5 short options. Props: options [{ value, label, icon?, disabled?, aria-label? }], value/defaultValue/onValueChange, size "sm" | "md" | "lg", tone "neutral" | "primary", fullWidth, aria-label (required).`}
+      prompt={`Use the ZumZum UI <SegmentedControl> from "@/components/ui" to choose one of 2–5 short options. Props: options [{ value, label, icon?, disabled?, aria-label? }], value/defaultValue/onValueChange, size "sm" | "md" | "lg", tone "neutral" | "primary" | "liquid" (liquid is an accent, one per screen), fullWidth, aria-label (required).`}
       sections={[
         {
           id: "basic", title: "Basic",
           content: (
-            <Example code={`<SegmentedControl aria-label="Period" defaultValue="month" options={[\n  { value: "week", label: "Week" },\n  { value: "month", label: "Month" },\n  { value: "year", label: "Year" },\n]} />`}>
+            <Example code={`<SegmentedControl aria-label="Period" defaultValue="month" options={[\n  { value: "week", label: "Week" },\n  { value: "month", label: "Month" },\n  { value: "year", label: "Year" },\n]} />\n<SegmentedControl tone="primary" … />\n<SegmentedControl tone="liquid" … />`}>
               <SegmentedControl aria-label="Period" defaultValue="month" options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} />
               <SegmentedControl aria-label="Period" tone="primary" defaultValue="month" options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} />
+              <SegmentedControl aria-label="Period" tone="liquid" defaultValue="month" options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} />
             </Example>
           ),
         },
@@ -525,7 +537,7 @@ export function SegmentedControlPage() {
               { name: "options", type: "{ value, label, icon?, disabled?, aria-label? }[]", description: "2–5 options. Icon-only options need aria-label." },
               { name: "value / defaultValue / onValueChange", type: "string", default: "first option", description: "Controlled or uncontrolled." },
               { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Segment height 28 / 40 / 48px." },
-              { name: "tone", type: '"neutral" | "primary"', default: '"neutral"', description: "Raised white segment or a primary fill." },
+              { name: "tone", type: '"neutral" | "primary" | "liquid"', default: '"neutral"', description: "Raised white segment, a primary fill, or the liquid gradient (accent)." },
               { name: "fullWidth", type: "boolean", default: "false", description: "Segments share the width." },
               { name: "aria-label", type: "string", description: "Name of the group. Required." },
             ]} />
@@ -607,6 +619,7 @@ export function FileUploadPage() {
 export function DatePickerPage() {
   const [d, setD] = useState<Date | null>(null);
   const [cal, setCal] = useState<Date | null>(new Date());
+  const [lq, setLq] = useState<Date | null>(null);
   const today = new Date();
   return (
     <DocPage
@@ -614,7 +627,7 @@ export function DatePickerPage() {
       title="Date picker"
       description="A field that opens a calendar to pick one day. Calendar also works on its own, right on the page."
       importLine={`import { DatePicker, Calendar } from "@/components/ui";`}
-      prompt={`Use the ZumZum UI <DatePicker> from "@/components/ui" to pick one date. Props: label, hint, error, placeholder, variant and size (same as Input), value/defaultValue/onValueChange (Date), min, max, isDateDisabled, weekStartsOn (1 = Monday), locale, name (posts yyyy-mm-dd). Use <Calendar> for an always-visible month grid.`}
+      prompt={`Use the ZumZum UI <DatePicker> from "@/components/ui" to pick one date. Props: label, hint, error, placeholder, variant and size (same as Input), value/defaultValue/onValueChange (Date), min, max, isDateDisabled, weekStartsOn (1 = Monday), locale, tone "primary" | "liquid" (selected day; liquid is an accent), name (posts yyyy-mm-dd). The calendar panel is as wide as the field. Use <Calendar> (same tone prop) for an always-visible month grid.`}
       sections={[
         {
           id: "basic", title: "Field",
@@ -634,6 +647,17 @@ export function DatePickerPage() {
               <div className="w-full flex max-w-sm flex-col gap-6">
                 <DatePicker label="Delivery" min={today} isDateDisabled={(x) => x.getDay() === 0 || x.getDay() === 6} hint="Weekdays only." />
                 <DatePicker label="Start date" variant="filled" error="Pick a start date." />
+              </div>
+            </Example>
+          ),
+        },
+        {
+          id: "liquid", title: "Liquid",
+          description: "The selected day gets the liquid gradient. An accent: one per screen.",
+          content: (
+            <Example center={false} code={`<DatePicker label="Trip starts" tone="liquid" value={date} onValueChange={setDate} />`}>
+              <div className="w-full flex max-w-sm flex-col gap-6">
+                <DatePicker label="Trip starts" tone="liquid" value={lq} onValueChange={setLq} />
               </div>
             </Example>
           ),
@@ -660,6 +684,7 @@ export function DatePickerPage() {
               { name: "isDateDisabled", type: "(date) => boolean", description: "Block any other day." },
               { name: "weekStartsOn", type: "0 | 1", default: "1", description: "Sunday or Monday." },
               { name: "locale", type: "string", default: '"en-US"', description: "Month and weekday names, field format." },
+              { name: "tone", type: '"primary" | "liquid"', default: '"primary"', description: "Selected day: flat primary or the liquid gradient. Also on Calendar." },
               { name: "name", type: "string", description: "Posts the date as yyyy-mm-dd." },
             ]} />
           ),

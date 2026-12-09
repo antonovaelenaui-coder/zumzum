@@ -2,7 +2,7 @@ import { useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNo
 import { cn } from "../../lib/cn";
 
 export type SegmentedSize = "sm" | "md" | "lg";
-export type SegmentedTone = "neutral" | "primary";
+export type SegmentedTone = "neutral" | "primary" | "liquid";
 
 export interface SegmentedOption {
   value: string;
@@ -19,7 +19,7 @@ export interface SegmentedControlProps extends Omit<HTMLAttributes<HTMLDivElemen
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   size?: SegmentedSize;
-  /** neutral (default): raised white segment. primary: filled with the primary color. */
+  /** neutral (default): raised white segment. primary: filled with the primary color. liquid: the liquid gradient, as an accent. */
   tone?: SegmentedTone;
   /** Segments share the full width. Good on mobile. */
   fullWidth?: boolean;
@@ -87,7 +87,9 @@ export function SegmentedControl({
               // Full width: each segment is as wide as its label plus an equal share of the rest; tighter padding.
               fullWidth ? "min-w-0 flex-auto px-2" : padX[size],
               on
-                ? tone === "primary" ? "bg-surface-primary text-fg-on-primary" : "bg-surface-raised text-fg shadow-glow-1"
+                ? tone === "primary" ? "bg-surface-primary text-fg-on-primary"
+                  : tone === "liquid" ? "zz-liquid text-fg-on-color shadow-glow-2"
+                  : "bg-surface-raised text-fg shadow-glow-1"
                 : "text-fg-subtle enabled:hover:bg-surface-neutral-hover enabled:hover:text-fg",
             )}
           >

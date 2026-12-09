@@ -11,6 +11,8 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onCh
   siblings?: number;
   /** Builds a link for each page. Without it the pages are buttons. */
   getHref?: (page: number) => string;
+  /** Current page: flat `primary` (default) or the `liquid` gradient as an accent. */
+  tone?: "primary" | "liquid";
 }
 
 /**
@@ -36,7 +38,7 @@ const item =
 /**
  * Moves between pages of a list or table. Below 768px it shrinks to Previous · Page 3 of 10 · Next.
  */
-export function Pagination({ page, pageCount, onPageChange, siblings = 1, getHref, className, ...rest }: PaginationProps) {
+export function Pagination({ page, pageCount, onPageChange, siblings = 1, getHref, tone = "primary", className, ...rest }: PaginationProps) {
   if (pageCount < 1) return null;
   const go = (p: number) => (e: { preventDefault: () => void }) => {
     if (p < 1 || p > pageCount || p === page) { e.preventDefault(); return; }
@@ -75,7 +77,9 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, getHre
                 className={cn(
                   item,
                   "px-1 md:min-w-9",
-                  p === page ? "bg-surface-neutral-selected text-fg-inverse" : "text-fg hover:bg-surface-neutral-hover",
+                  p === page
+                    ? tone === "liquid" ? "zz-liquid font-semibold text-fg-on-color shadow-glow-2" : "bg-surface-neutral-selected text-fg-inverse"
+                    : "text-fg hover:bg-surface-neutral-hover",
                 )}
               >
                 {p}

@@ -27,11 +27,15 @@ export interface CalendarProps {
   locale?: string;
   /** Focus the selected day (or today) when mounted, e.g. inside DatePicker. */
   autoFocus?: boolean;
+  /** Selected day: flat `primary` (default) or the `liquid` gradient as an accent. */
+  tone?: "primary" | "liquid";
+  /** Stretch the grid to the width of its container, e.g. the DatePicker panel. */
+  fullWidth?: boolean;
   className?: string;
 }
 
 /** Month grid for picking one day. Used inside DatePicker, or on its own on a page. */
-export function Calendar({ value, onValueChange, min, max, isDateDisabled, weekStartsOn = 1, locale = "en-US", autoFocus, className }: CalendarProps) {
+export function Calendar({ value, onValueChange, min, max, isDateDisabled, weekStartsOn = 1, locale = "en-US", autoFocus, tone = "primary", fullWidth = false, className }: CalendarProps) {
   const today = startOfDay(new Date());
   const [focus, setFocus] = useState<Date>(value ? startOfDay(value) : today);
   const gridRef = useRef<HTMLTableElement>(null);
@@ -88,7 +92,7 @@ export function Calendar({ value, onValueChange, min, max, isDateDisabled, weekS
     "grid size-11 place-items-center rounded-control text-fg transition-colors hover:bg-surface-neutral-hover md:size-9 [&_svg]:size-4";
 
   return (
-    <div className={cn("flex w-fit flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-2", fullWidth ? "w-full" : "w-fit", className)}>
       <div className="flex items-center justify-between gap-2">
         <button type="button" aria-label="Previous month" className={navBtn} onClick={() => { moved.current = false; setFocus(addMonths(focus, -1)); }}>
           <ChevronLeft aria-hidden />
@@ -98,7 +102,7 @@ export function Calendar({ value, onValueChange, min, max, isDateDisabled, weekS
           <ChevronRight aria-hidden />
         </button>
       </div>
-      <table ref={gridRef} role="grid" aria-labelledby={headingId} onKeyDown={onKeyDown} className="border-collapse">
+      <table ref={gridRef} role="grid" aria-labelledby={headingId} onKeyDown={onKeyDown} className={cn("border-collapse", fullWidth && "w-full")}>
         <thead>
           <tr>
             {weekdays.map((d) => (
@@ -129,10 +133,10 @@ export function Calendar({ value, onValueChange, min, max, isDateDisabled, weekS
                       onClick={() => { if (off) return; setFocus(d); onValueChange?.(d); }}
                       onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && off) e.preventDefault(); }}
                       className={cn(
-                        "relative grid size-11 place-items-center rounded-control text-sm tabular-nums transition-colors duration-[var(--zz-duration-fast)] md:size-10",
+                        "relative mx-auto grid size-11 place-items-center rounded-control text-sm tabular-nums transition-colors duration-[var(--zz-duration-fast)] md:size-10",
                         "focus-visible:[outline-offset:-2px]",
                         selected
-                          ? "bg-surface-primary font-semibold text-fg-on-primary"
+                          ? tone === "liquid" ? "zz-liquid font-semibold text-fg-on-color shadow-glow-2" : "bg-surface-primary font-semibold text-fg-on-primary"
                           : off
                             ? "cursor-not-allowed text-fg-disabled line-through"
                             : cn(outside ? "text-fg-subtle" : "text-fg", "hover:bg-surface-neutral-hover"),

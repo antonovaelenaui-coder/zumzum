@@ -15,7 +15,7 @@ Status: **v0.1**. Docs site with Foundations pages (Tokens, Colors, Typography, 
 - Feedback: Alert, Toast, Progress, Empty state
 - Data: List item, Stat, Table, Accordion
 
-In code only for now (not in Figma yet): Navbar, Sidebar, Dialog, Drawer, Dropdown menu, Toast, Alert, Table, Slider, Segmented control, File upload, Date picker, Breadcrumbs, Pagination, Popover, Progress, Empty state, Accordion. Plus layout tokens (container, gutter, grid, section spacing).
+Every component above is also in the Figma kit (one page per component, with a main component section and docs). Layout tokens (container, gutter, grid, section spacing) are in code only.
 
 ## Run
 
