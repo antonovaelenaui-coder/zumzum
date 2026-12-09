@@ -1,0 +1,57 @@
+import { Layout } from "./docs/Layout";
+import { allItems } from "./docs/nav";
+import { useRoute } from "./docs/router";
+import { useSettings } from "./docs/settings";
+import { Installation, Introduction, Theming } from "./docs/pages/GettingStarted";
+import { ButtonPage } from "./docs/pages/ButtonPage";
+import { InputPage } from "./docs/pages/InputPage";
+import { BadgePage, CardPage, SwitchPage } from "./docs/pages/MorePages";
+import { CheckboxPage, RadioPage, SelectPage } from "./docs/pages/FormPages";
+import { AvatarPage, ListPage, TabsPage, TextareaPage, TooltipPage } from "./docs/pages/NewPages";
+import { LinkPage, SeparatorPage, SkeletonPage } from "./docs/pages/BasicPages";
+import { Button } from "./components/ui";
+import type { ComponentType } from "react";
+
+const pages: Record<string, ComponentType> = {
+  introduction: Introduction,
+  installation: Installation,
+  theming: Theming,
+  button: ButtonPage,
+  input: InputPage,
+  card: CardPage,
+  badge: BadgePage,
+  switch: SwitchPage,
+  checkbox: CheckboxPage,
+  radio: RadioPage,
+  select: SelectPage,
+  textarea: TextareaPage,
+  separator: SeparatorPage,
+  link: LinkPage,
+  skeleton: SkeletonPage,
+  tabs: TabsPage,
+  avatar: AvatarPage,
+  tooltip: TooltipPage,
+  list: ListPage,
+};
+
+function NotFound({ route }: { route: string }) {
+  const item = allItems.find((i) => i.id === route);
+  return (
+    <div className="flex flex-col items-start gap-4 py-24">
+      <h1 className="m-0 text-4xl font-bold tracking-[-0.03em]">{item ? `${item.title} is coming soon` : "Page not found"}</h1>
+      <p className="m-0 text-fg-subtle">This part of ZumZum UI is still melting into shape.</p>
+      <Button onClick={() => (location.hash = "#/button")}>See Button</Button>
+    </div>
+  );
+}
+
+export default function App() {
+  const route = useRoute();
+  const [settings, set] = useSettings();
+  const Page = pages[route];
+  return (
+    <Layout route={route} s={settings} set={set}>
+      {Page ? <Page key={route} /> : <NotFound route={route} />}
+    </Layout>
+  );
+}

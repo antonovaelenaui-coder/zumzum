@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "../tokens/tokens.css";
+
+/* =========================================================
+   ZumZum -> Tailwind bridge.
+   Tailwind utilities read ZumZum mapped tokens, so light/dark
+   switching happens in tokens.css, not with dark: variants.
+   ========================================================= */
+@theme inline {
+  --font-sans: var(--zz-font-display);
+  --font-display: var(--zz-font-display);
+  --font-mono: var(--zz-font-mono);
+
+  /* Surfaces: bg-surface-* */
+  --color-surface-page: var(--zz-surface-page);
+  --color-surface-raised: var(--zz-surface-raised);
+  --color-surface-sunken: var(--zz-surface-sunken);
+  --color-surface-glass: var(--zz-surface-glass);
+  --color-surface-glass-strong: var(--zz-surface-glass-strong);
+  --color-surface-overlay: var(--zz-surface-overlay);
+  --color-surface-primary: var(--zz-surface-primary);
+  --color-surface-primary-hover: var(--zz-surface-primary-hover);
+  --color-surface-primary-pressed: var(--zz-surface-primary-pressed);
+  --color-surface-secondary: var(--zz-surface-secondary);
+  --color-surface-secondary-hover: var(--zz-surface-secondary-hover);
+  --color-surface-secondary-pressed: var(--zz-surface-secondary-pressed);
+  --color-surface-neutral: var(--zz-surface-neutral);
+  --color-surface-neutral-hover: var(--zz-surface-neutral-hover);
+  --color-surface-neutral-pressed: var(--zz-surface-neutral-pressed);
+  --color-surface-neutral-selected: var(--zz-surface-neutral-selected);
+  --color-surface-disabled: var(--zz-surface-disabled);
+  --color-surface-error: var(--zz-surface-error-subtle);
+  --color-surface-error-bold: var(--zz-surface-error-bold);
+  --color-surface-error-hover: var(--zz-surface-error-subtle-hover);
+  --color-surface-error-pressed: var(--zz-surface-error-subtle-pressed);
+  --color-surface-error-bold-hover: var(--zz-surface-error-bold-hover);
+  --color-surface-error-bold-pressed: var(--zz-surface-error-bold-pressed);
+  --color-surface-success: var(--zz-surface-success-subtle);
+  --color-surface-success-bold: var(--zz-surface-success-bold);
+  --color-surface-success-hover: var(--zz-surface-success-subtle-hover);
+  --color-surface-success-pressed: var(--zz-surface-success-subtle-pressed);
+  --color-surface-success-bold-hover: var(--zz-surface-success-bold-hover);
+  --color-surface-success-bold-pressed: var(--zz-surface-success-bold-pressed);
+  --color-surface-warning: var(--zz-surface-warning-subtle);
+  --color-surface-warning-bold: var(--zz-surface-warning-bold);
+  --color-surface-warning-hover: var(--zz-surface-warning-subtle-hover);
+  --color-surface-warning-pressed: var(--zz-surface-warning-subtle-pressed);
+  --color-surface-warning-bold-hover: var(--zz-surface-warning-bold-hover);
+  --color-surface-warning-bold-pressed: var(--zz-surface-warning-bold-pressed);
+  --color-surface-info: var(--zz-surface-information-subtle);
+  --color-surface-info-bold: var(--zz-surface-information-bold);
+  --color-surface-info-hover: var(--zz-surface-information-subtle-hover);
+  --color-surface-info-pressed: var(--zz-surface-information-subtle-pressed);
+  --color-surface-info-bold-hover: var(--zz-surface-information-bold-hover);
+  --color-surface-info-bold-pressed: var(--zz-surface-information-bold-pressed);
+
+  /* Text: text-fg-* */
+  --color-fg: var(--zz-text-neutral);
+  --color-fg-subtle: var(--zz-text-neutral-subtle);
+  --color-fg-placeholder: var(--zz-text-placeholder);
+  --color-fg-disabled: var(--zz-text-disabled);
+  --color-fg-primary: var(--zz-text-primary);
+  --color-fg-on-primary: var(--zz-text-primary-on-color);
+  --color-fg-on-color: var(--zz-text-neutral-on-color);
+  --color-fg-on-status: var(--zz-text-on-status);
+  --color-fg-inverse: var(--zz-text-neutral-inverse);
+  --color-fg-error: var(--zz-text-error);
+  --color-fg-success: var(--zz-text-success);
+  --color-fg-warning: var(--zz-text-warning);
+  --color-fg-info: var(--zz-text-information);
+
+  /* Borders: border-line-* */
+  --color-line: var(--zz-border-neutral);
+  --color-line-strong: var(--zz-border-neutral-strong);
+  --color-line-hover: var(--zz-border-neutral-hover);
+  --color-line-focus: var(--zz-border-focus);
+  --color-line-primary: var(--zz-border-primary);
+  --color-line-disabled: var(--zz-border-disabled);
+  --color-line-error: var(--zz-border-error);
+  --color-line-error-subtle: var(--zz-border-error-subtle);
+  --color-line-success: var(--zz-border-success);
+  --color-line-success-subtle: var(--zz-border-success-subtle);
+  --color-line-warning: var(--zz-border-warning);
+  --color-line-warning-subtle: var(--zz-border-warning-subtle);
+  --color-line-info: var(--zz-border-information);
+  --color-line-info-subtle: var(--zz-border-information-subtle);
+
+  /* Liquid accents (decorative only) */
+  --color-ion: var(--zz-liquid-ion);
+  --color-acid: var(--zz-liquid-acid);
+  --color-ember: var(--zz-liquid-ember);
+  --color-magma: var(--zz-liquid-magma);
+  --color-volt: var(--zz-liquid-volt);
+
+  /* Radius: theme-driven (see [data-radius]) */
+  --radius-control: var(--zz-shape-control);
+  --radius-card: var(--zz-shape-card);
+  --radius-chip: var(--zz-shape-chip);
+
+  /* Glow (elevation) */
+  --shadow-glow-1: var(--zz-elevation-1);
+  --shadow-glow-2: var(--zz-elevation-2);
+  --shadow-glow-3: var(--zz-elevation-3);
+  --shadow-glow-action: var(--zz-elevation-action);
+
+  --ease-liquid: var(--zz-easing-liquid);
+  --ease-squish: var(--zz-easing-squish);
+}
+
+/* =========================================================
+   Theme options: radius and glow. Set on <html>.
+   ========================================================= */
+:root,
+[data-radius="pill"] {
+  --zz-shape-control: var(--zz-radius-full);
+  --zz-shape-chip: var(--zz-radius-full);
+  --zz-shape-card: var(--zz-radius-xl);
+}
+[data-radius="soft"] {
+  --zz-shape-control: 12px;
+  --zz-shape-chip: var(--zz-radius-sm);
+  --zz-shape-card: var(--zz-radius-lg);
+}
+[data-radius="sharp"] {
+  --zz-shape-control: var(--zz-radius-xs);
+  --zz-shape-chip: var(--zz-radius-xs);
+  --zz-shape-card: var(--zz-radius-sm);
+}
+:root[data-glow="off"][data-glow] {
+  --zz-elevation-2: var(--zz-elevation-1);
+  --zz-elevation-3: var(--zz-elevation-1);
+  --zz-elevation-action: none;
+  --zz-glow-on: 0;
+}
+:root[data-glow="max"][data-glow] {
+  --zz-elevation-2: 0 0 32px rgba(255, 77, 141, 0.5), 0 0 96px rgba(255, 77, 141, 0.25);
+  --zz-elevation-3: 0 0 48px rgba(52, 231, 255, 0.6), 0 0 128px rgba(200, 255, 46, 0.35);
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--zz-surface-page);
+    color: var(--zz-text-neutral);
+    font-family: var(--zz-font-display);
+    font-size: var(--zz-type-paragraph-md-size);
+    line-height: var(--zz-type-paragraph-md-line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: var(--zz-border-width-focus) solid var(--zz-border-focus); outline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--zz-liquid-acid) 60%, transparent); color: #07060b; }
+}
+
+/* =========================================================
+   ZumZum effects used by components
+   ========================================================= */
+@property --zz-shine-x { syntax: "<length-percentage>"; initial-value: 50%; inherits: true; }
+
+@layer components {
+  /* Pointer-following liquid shine (Button) */
+  .zz-shine { position: relative; isolation: isolate; overflow: hidden; }
+  .zz-shine::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+    background: radial-gradient(120px circle at var(--x, 50%) var(--y, 50%), var(--zz-shine-color, rgba(255, 255, 255, 0.55)), transparent 70%);
+    transition: opacity var(--zz-duration-base) var(--zz-easing-liquid);
+  }
+  .zz-shine:hover::before { opacity: 1; }
+
+  /* Flowing liquid gradient fill */
+  .zz-liquid {
+    background-origin: border-box;
+    background-image: linear-gradient(100deg, var(--zz-liquid-ion), var(--zz-liquid-acid), var(--zz-liquid-ember), var(--zz-liquid-magma), var(--zz-liquid-ion));
+    background-size: 300% 100%;
+    animation: zz-flow var(--zz-duration-ambient-flow) linear infinite;
+  }
+  .zz-liquid-text {
+    background-image: var(--zz-gradient-wordmark);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: zz-flow var(--zz-duration-ambient-flow) linear infinite;
+  }
+
+  /* Rotating conic glow ring (Card glow) */
+  .zz-glow-ring { position: relative; }
+  .zz-glow-ring::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--zz-border-width-glow);
+    background: var(--zz-gradient-conic);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: zz-spin var(--zz-duration-ambient-spin) linear infinite; pointer-events: none;
+  }
+  .zz-glow-ring::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: var(--zz-gradient-conic); filter: blur(24px); opacity: calc(0.4 * var(--zz-glow-on, 1));
+    animation: zz-spin var(--zz-duration-ambient-spin) linear infinite; pointer-events: none;
+  }
+
+  /* Glass surface */
+  .zz-glass {
+    background: var(--zz-surface-glass);
+    backdrop-filter: blur(var(--zz-blur-lg)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--zz-blur-lg)) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--zz-effect-highlight), var(--zz-elevation-1);
+  }
+}
+
+@keyframes zz-flow { to { background-position: 300% 0; } }
+@keyframes zz-spin { to { --zz-angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
