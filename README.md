@@ -29,21 +29,27 @@ ZumZum UI is copy-paste, like shadcn/ui: you copy the component files into your 
 
 Requirements: React 18+, Tailwind CSS v4, `lucide-react`.
 
-1. Install dependencies:
+1. Get the files: clone this repo (or use **Code → Download ZIP** on GitHub).
+
+   ```sh
+   git clone https://github.com/antonovaelenaui-coder/zumzum.git
+   ```
+
+2. In your own project, install dependencies:
 
    ```sh
    npm install lucide-react
    npm install -D tailwindcss @tailwindcss/vite
    ```
 
-2. Add the fonts (Bricolage Grotesque and Geist Mono) to your `index.html`:
+3. Add the fonts (Bricolage Grotesque and Geist Mono) to your `index.html`:
 
    ```html
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
    ```
 
-3. Copy `tokens/tokens.css` and `src/styles.css` (the Tailwind bridge that maps tokens to utilities like `bg-surface-primary` and `text-fg-subtle`).
-4. Copy the components you need from `src/components/ui/` and the helper `src/lib/cn.ts`, then import them:
+4. Copy `tokens/tokens.css` and `src/styles.css` (the Tailwind bridge that maps tokens to utilities like `bg-surface-primary` and `text-fg-subtle`).
+5. Copy the components you need from `src/components/ui/` and the helper `src/lib/cn.ts`, then import them:
 
    ```tsx
    import { Button } from "@/components/ui";

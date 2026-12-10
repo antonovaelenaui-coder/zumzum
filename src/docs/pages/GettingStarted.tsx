@@ -1,5 +1,5 @@
 import { ArrowRight, Bot, Droplets, Palette, Sparkles, SwatchBook } from "lucide-react";
-import { Badge, Button, Card, CardDescription, CardHeader, CardTitle, Input, Switch } from "../../components/ui";
+import { Badge, Button, Card, CardDescription, CardHeader, CardTitle, Input, Link, Switch } from "../../components/ui";
 import { CodeBlock, DocPage } from "../blocks";
 
 export function Introduction() {
@@ -60,10 +60,11 @@ export function Installation() {
       description="ZumZum UI is copy-paste: you own the component code. Add the tokens, the Tailwind bridge, then copy the components you need."
       sections={[
         { id: "requirements", title: "Requirements", content: <p className="m-0 text-fg-subtle">React 18+, Tailwind CSS v4, and <code className="font-mono text-sm">lucide-react</code> for icons.</p> },
-        { id: "install", title: "1. Install dependencies", content: <CodeBlock className="rounded-card" code={`npm install lucide-react\nnpm install -D tailwindcss @tailwindcss/vite`} /> },
-        { id: "fonts", title: "2. Add the fonts", content: <CodeBlock className="rounded-card" code={`<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />`} /> },
-        { id: "tokens", title: "3. Add tokens and the Tailwind bridge", description: "tokens.css holds every --zz-* variable for light and dark. styles.css maps them to Tailwind utilities like bg-surface-primary and text-fg-subtle.", content: <CodeBlock className="rounded-card" code={`/* src/styles.css */\n@import "tailwindcss";\n@import "../tokens/tokens.css";\n\n@theme inline {\n  --color-surface-primary: var(--zz-surface-primary);\n  --color-fg: var(--zz-text-neutral);\n  /* ...full list in src/styles.css */\n}`} /> },
-        { id: "components", title: "4. Copy components", content: <><p className="m-0 text-fg-subtle">Copy files from <code className="font-mono text-sm">src/components/ui</code> and <code className="font-mono text-sm">src/lib/cn.ts</code> into your project, then import:</p><CodeBlock className="rounded-card" code={`import { Button } from "@/components/ui";\n\n<Button variant="liquid">Go liquid</Button>`} /></> },
+        { id: "get", title: "1. Get the files", description: "Everything lives in one public GitHub repo. Download it once, then copy what you need into your project.", content: <><p className="m-0 text-fg-subtle">Clone it, or <Link href="https://github.com/antonovaelenaui-coder/zumzum/archive/refs/heads/main.zip">download the ZIP</Link> from <Link href="https://github.com/antonovaelenaui-coder/zumzum" external>github.com/antonovaelenaui-coder/zumzum</Link>:</p><CodeBlock className="rounded-card" code={`git clone https://github.com/antonovaelenaui-coder/zumzum.git`} /></> },
+        { id: "install", title: "2. Install dependencies", description: "In your own project.", content: <CodeBlock className="rounded-card" code={`npm install lucide-react\nnpm install -D tailwindcss @tailwindcss/vite`} /> },
+        { id: "fonts", title: "3. Add the fonts", content: <CodeBlock className="rounded-card" code={`<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />`} /> },
+        { id: "tokens", title: "4. Add tokens and the Tailwind bridge", description: "Copy tokens/tokens.css and src/styles.css from the repo. tokens.css holds every --zz-* variable for light and dark. styles.css maps them to Tailwind utilities like bg-surface-primary and text-fg-subtle.", content: <CodeBlock className="rounded-card" code={`/* src/styles.css */\n@import "tailwindcss";\n@import "../tokens/tokens.css";\n\n@theme inline {\n  --color-surface-primary: var(--zz-surface-primary);\n  --color-fg: var(--zz-text-neutral);\n  /* ...full list in src/styles.css */\n}`} /> },
+        { id: "components", title: "5. Copy components", content: <><p className="m-0 text-fg-subtle">Copy the files you need from <code className="font-mono text-sm">src/components/ui</code> in the repo, plus <code className="font-mono text-sm">src/lib/cn.ts</code>, into your project, then import (<code className="font-mono text-sm">@/</code> is your <code className="font-mono text-sm">src</code> alias; a relative path works too):</p><CodeBlock className="rounded-card" code={`import { Button } from "@/components/ui";\n\n<Button variant="liquid">Go liquid</Button>`} /></> },
       ]}
     />
   );

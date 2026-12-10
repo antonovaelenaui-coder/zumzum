@@ -159,6 +159,14 @@ export function Layout({ route, s, set, children }: { route: string; s: Settings
             >
               Figma<ArrowUpRight aria-hidden className="size-4" /><span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <a
+              href="https://github.com/antonovaelenaui-coder/zumzum"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium text-fg-subtle no-underline hover:bg-surface-neutral-hover hover:text-fg"
+            >
+              GitHub<ArrowUpRight aria-hidden className="size-4" /><span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </nav>
           <SettingsBar s={s} set={set} className="ml-auto hidden xl:flex" />
         </div>
