@@ -152,7 +152,7 @@ export function Layout({ route, s, set, children }: { route: string; s: Settings
               <a key={t} href={h} className="rounded-control px-3 py-2 text-sm font-medium text-fg-subtle no-underline hover:bg-surface-neutral-hover hover:text-fg">{t}</a>
             ))}
             <a
-              href="https://www.figma.com/design/mm7dvC6TuyeXkKF1P4haK3/ZumZum-UI-Kit"
+              href="https://www.figma.com/community/file/1711601563874679434/zumzum-ui-liquid-glowing-design-system"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium text-fg-subtle no-underline hover:bg-surface-neutral-hover hover:text-fg"

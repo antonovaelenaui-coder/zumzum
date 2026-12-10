@@ -8,7 +8,7 @@ A general-purpose system for responsive web: sites, apps and dashboards. Calm **
 
 Status: **v0.1**. Free and open source (MIT).
 
-**Docs: [zumzum-murex.vercel.app](https://zumzum-murex.vercel.app)** · **Figma: [ZumZum UI Kit](https://www.figma.com/design/mm7dvC6TuyeXkKF1P4haK3/ZumZum-UI-Kit)**
+**Docs: [zumzum-murex.vercel.app](https://zumzum-murex.vercel.app)** · **Figma: [ZumZum UI Kit](https://www.figma.com/community/file/1711601563874679434/zumzum-ui-liquid-glowing-design-system)**
 
 ## What's inside
 
