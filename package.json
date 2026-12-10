@@ -2,6 +2,19 @@
   "name": "zumzum-ui",
   "private": true,
   "version": "0.1.0",
+  "description": "A liquid, glowing design system for React and Tailwind CSS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/antonovaelenaui-coder/zumzum.git"
+  },
+  "keywords": [
+    "design system",
+    "react",
+    "tailwindcss",
+    "components",
+    "design tokens"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
