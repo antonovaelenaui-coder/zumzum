@@ -5,3 +5,8 @@ dist/
 .env.*
 *.log
 *.tsbuildinfo
+
+# Internal working notes (kept locally, not published)
+CLAUDE.md
+docs/figma-code-sync.md
+community/listing.md
