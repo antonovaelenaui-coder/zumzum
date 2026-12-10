@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Badge, Button } from "../components/ui";
 import { cn } from "../lib/cn";
 import { nav } from "./nav";
@@ -151,9 +151,14 @@ export function Layout({ route, s, set, children }: { route: string; s: Settings
             {[["Docs", "#/introduction"], ["Components", "#/button"]].map(([t, h]) => (
               <a key={t} href={h} className="rounded-control px-3 py-2 text-sm font-medium text-fg-subtle no-underline hover:bg-surface-neutral-hover hover:text-fg">{t}</a>
             ))}
-            {["Figma"].map((t) => (
-              <span key={t} className="cursor-default px-3 py-2 text-sm font-medium text-fg-disabled" title="Coming soon">{t}</span>
-            ))}
+            <a
+              href="https://www.figma.com/design/mm7dvC6TuyeXkKF1P4haK3/ZumZum-UI-Kit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium text-fg-subtle no-underline hover:bg-surface-neutral-hover hover:text-fg"
+            >
+              Figma<ArrowUpRight aria-hidden className="size-4" /><span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </nav>
           <SettingsBar s={s} set={set} className="ml-auto hidden xl:flex" />
         </div>

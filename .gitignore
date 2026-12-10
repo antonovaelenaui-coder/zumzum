@@ -13,3 +13,8 @@ community/listing.md
 
 # Internal Figma build notes
 docs/figma-kit-notes.md
+
+# Behance case: a separate project, not part of this repo
+case.html
+public/case/
+src/case/
