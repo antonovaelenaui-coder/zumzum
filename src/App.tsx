@@ -18,7 +18,7 @@ import {
 import {
   ColorsPage, ElevationPage, FoundationsOverviewPage, MotionPage, ShapePage, SpacingPage, TypographyPage,
 } from "./docs/pages/FoundationsPages";
-import type { ComponentType } from "react";
+import { useEffect, type ComponentType } from "react";
 
 const pages: Record<string, ComponentType> = {
   introduction: Introduction,
@@ -83,6 +83,13 @@ export default function App() {
   const route = useRoute();
   const [settings, set] = useSettings();
   const Page = pages[route];
+  const item = allItems.find((i) => i.id === route);
+  useEffect(() => {
+    // Each page gets its own tab title; Introduction keeps the full name.
+    if (route === "introduction") document.title = "ZumZum UI: liquid, glowing design system";
+    else if (Page && item) document.title = `${item.title} · ZumZum UI`;
+    else document.title = item ? `${item.title} (coming soon) · ZumZum UI` : "Page not found · ZumZum UI";
+  }, [route, Page, item]);
   return (
     <ToastProvider>
       <Layout route={route} s={settings} set={set}>

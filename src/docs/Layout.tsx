@@ -151,7 +151,7 @@ export function Layout({ route, s, set, children }: { route: string; s: Settings
             {[["Docs", "#/introduction"], ["Components", "#/button"]].map(([t, h]) => (
               <a key={t} href={h} className="rounded-control px-3 py-2 text-sm font-medium text-fg-subtle no-underline hover:bg-surface-neutral-hover hover:text-fg">{t}</a>
             ))}
-            {["Templates", "Figma"].map((t) => (
+            {["Figma"].map((t) => (
               <span key={t} className="cursor-default px-3 py-2 text-sm font-medium text-fg-disabled" title="Coming soon">{t}</span>
             ))}
           </nav>
